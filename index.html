@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ゆみこのハミング ─ 歌で届ける小さな奇跡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #1a1a2e;
+      --text-primary: #e0ddd5;
+      --text-secondary: #8a8a9a;
+      --accent: #4a9eff;
+      --accent-dim: #2a5a9a;
+      --gold: #c4a35a;
+      --chapter-border: #2a2a3e;
+      --serif: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+      --sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.95;
+      min-height: 100vh;
+    }
+
+    /* ─── Header ─── */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: linear-gradient(180deg, #1a2a4a 0%, #0f1a2f 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(120,180,255,0.15) 0%, transparent 70%);
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-shadow: 0 2px 20px rgba(100,160,255,0.3);
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .hero-sub {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: #b0c4de;
+      letter-spacing: 0.15em;
+    }
+    .hero-line {
+      width: 60px; height: 1px;
+      background: var(--gold);
+      margin: 28px auto 0;
+    }
+
+    /* ─── Navigation ─── */
+    .nav-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--chapter-border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      overflow-x: auto;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+    }
+    .nav-bar .nav-title {
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+      margin-right: 8px;
+    }
+    .nav-bar a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .nav-bar a:hover {
+      color: var(--accent);
+      background: rgba(74,158,255,0.1);
+    }
+
+    /* ─── TOC ─── */
+    .toc {
+      max-width: 700px;
+      margin: 60px auto 40px;
+      padding: 0 20px;
+    }
+    .toc h3 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .toc-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 14px 18px;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-left: 2px solid var(--chapter-border);
+      transition: all 0.25s;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+    }
+    .toc-item:hover {
+      border-color: var(--accent);
+      background: rgba(74,158,255,0.04);
+      padding-left: 24px;
+    }
+    .toc-num {
+      font-size: 0.75rem;
+      color: var(--accent-dim);
+      font-weight: 700;
+      min-width: 20px;
+    }
+
+    /* ─── Characters ─── */
+    .characters {
+      max-width: 700px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+    }
+    .characters h3 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .char-card {
+      background: var(--bg-card);
+      border: 1px solid var(--chapter-border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .char-name {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .char-role {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .char-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ─── Divider ─── */
+    .section-divider {
+      width: 40px; height: 1px;
+      background: var(--chapter-border);
+      margin: 0 auto;
+    }
+
+    /* ─── Chapter ─── */
+    .chapter {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 80px 20px;
+      border-top: 1px solid var(--chapter-border);
+    }
+    .chapter-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .chapter-number {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--accent-dim);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .chapter-title {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .chapter-image {
+      margin: 0 -20px 40px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--chapter-border);
+    }
+    .chapter-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 0.92;
+    }
+    .chapter-body p {
+      margin-bottom: 1.2em;
+      text-indent: 1em;
+      text-align: justify;
+    }
+    .chapter-body p:empty {
+      display: none;
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      text-align: center;
+      padding: 60px 20px;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--chapter-border);
+    }
+
+    /* ─── Reading mode toggle ─── */
+    .mode-toggle {
+      position: fixed; bottom: 20px; right: 20px; z-index: 200;
+      background: var(--bg-card);
+      border: 1px solid var(--chapter-border);
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+
+    /* --- TTS Read Aloud --- */
+    .tts-fab {
+      position: fixed; bottom: 80px; right: 20px; z-index: 200;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--accent); color: #fff; border: none;
+      font-size: 22px; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tts-fab:hover { transform: scale(1.1); }
+    .tts-fab.speaking { background: #e74c3c; animation: tts-pulse 1.5s infinite; }
+    @keyframes tts-pulse {
+      0%,100% { box-shadow: 0 4px 16px rgba(231,76,60,0.4); }
+      50% { box-shadow: 0 4px 24px rgba(231,76,60,0.7); }
+    }
+    .tts-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(20,20,30,0.95); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--chapter-border);
+      padding: 10px 16px; display: none;
+      align-items: center; gap: 10px;
+      font-family: var(--sans); font-size: 0.85rem;
+    }
+    .tts-bar.active { display: flex; flex-wrap: wrap; }
+    .tts-bar button {
+      background: none; border: 1px solid var(--text-secondary);
+      color: var(--text-primary); border-radius: 6px;
+      padding: 6px 12px; cursor: pointer; font-size: 0.8rem;
+      white-space: nowrap; transition: all 0.2s;
+    }
+    .tts-bar button:hover { border-color: var(--accent); color: var(--accent); }
+    .tts-bar .tts-info {
+      flex: 1; color: var(--text-secondary);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      min-width: 80px;
+    }
+    .tts-bar .tts-speed {
+      display: flex; align-items: center; gap: 4px;
+      color: var(--text-secondary); font-size: 0.75rem;
+    }
+    .tts-bar .tts-speed input { width: 60px; accent-color: var(--accent); }
+    body.light .tts-bar {
+      background: rgba(245,245,240,0.95); border-top-color: #ddd;
+    }
+    body.light .tts-bar button { border-color: #999; color: #333; }
+    body.light .tts-bar .tts-info { color: #666; }
+
+    /* ─── Light mode ─── */
+    body.light {
+      --bg-primary: #f5f0e8;
+      --bg-secondary: #ebe5d9;
+      --bg-card: #fff;
+      --text-primary: #2a2a2a;
+      --text-secondary: #6a6a6a;
+      --chapter-border: #d5cfc3;
+      --accent: #2563eb;
+      --accent-dim: #6b9eff;
+      --gold: #8a6d2b;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 600px) {
+      body { font-size: 15px; }
+      .chapter { padding: 50px 16px; }
+    }
+
+    /* ─── Scroll progress ─── */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 200;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      width: 0%;
+      transition: width 0.1s;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="progress"></div>
+
+  <header class="hero">
+    <h1 class="hero-title">ゆみこのハミング ─ 歌で届ける小さな奇跡</h1>
+    <p class="hero-sub">GENERATED WITH LOCAL AI — OLLAMA + STABLE DIFFUSION</p>
+    <div class="hero-line"></div>
+  </header>
+
+  <nav class="nav-bar">
+    <span class="nav-title">目次</span>
+    <a href="#chapter-1">第1章</a><a href="#chapter-2">第2章</a><a href="#chapter-3">第3章</a><a href="#chapter-4">第4章</a><a href="#chapter-5">第5章</a><a href="#chapter-6">第6章</a><a href="#chapter-7">第7章</a><a href="#chapter-8">第8章</a><a href="#chapter-9">第9章</a><a href="#chapter-10">第10章</a><a href="#chapter-11">第11章</a><a href="#chapter-12">第12章</a><a href="#chapter-13">第13章</a><a href="#chapter-14">第14章</a><a href="#chapter-15">第15章</a><a href="#chapter-16">第16章</a><a href="#chapter-17">第17章</a><a href="#chapter-18">第18章</a><a href="#chapter-19">第19章</a><a href="#chapter-20">第20章</a><a href="#chapter-21">第21章</a><a href="#chapter-22">第22章</a><a href="#chapter-23">第23章</a><a href="#chapter-24">第24章</a><a href="#chapter-25">第25章</a><a href="#chapter-26">第26章</a><a href="#chapter-27">第27章</a><a href="#chapter-28">第28章</a><a href="#chapter-29">第29章</a><a href="#chapter-30">第30章</a>
+  </nav>
+
+  <div class="toc">
+    <h3>— 目次 —</h3>
+        <a href="#chapter-1" class="toc-item"><span class="toc-num">1</span><span class="toc-label">海風のメロディ</span></a>
+        <a href="#chapter-2" class="toc-item"><span class="toc-num">2</span><span class="toc-label">泣かない子</span></a>
+        <a href="#chapter-3" class="toc-item"><span class="toc-num">3</span><span class="toc-label">サーフショップの隣人</span></a>
+        <a href="#chapter-4" class="toc-item"><span class="toc-num">4</span><span class="toc-label">おばあちゃんのスープ</span></a>
+        <a href="#chapter-5" class="toc-item"><span class="toc-num">5</span><span class="toc-label">商店街の孤独</span></a>
+        <a href="#chapter-6" class="toc-item"><span class="toc-num">6</span><span class="toc-label">カフェライブ</span></a>
+        <a href="#chapter-7" class="toc-item"><span class="toc-num">7</span><span class="toc-label">届かない歌</span></a>
+        <a href="#chapter-8" class="toc-item"><span class="toc-num">8</span><span class="toc-label">雨の踏切</span></a>
+        <a href="#chapter-9" class="toc-item"><span class="toc-num">9</span><span class="toc-label">弾かない日</span></a>
+        <a href="#chapter-10" class="toc-item"><span class="toc-num">10</span><span class="toc-label">翔太の音</span></a>
+        <a href="#chapter-11" class="toc-item"><span class="toc-num">11</span><span class="toc-label">千鶴の過去</span></a>
+        <a href="#chapter-12" class="toc-item"><span class="toc-num">12</span><span class="toc-label">おじさんのトマト</span></a>
+        <a href="#chapter-13" class="toc-item"><span class="toc-num">13</span><span class="toc-label">翔太、入ってくる</span></a>
+        <a href="#chapter-14" class="toc-item"><span class="toc-num">14</span><span class="toc-label">サラリーマンの手紙</span></a>
+        <a href="#chapter-15" class="toc-item"><span class="toc-num">15</span><span class="toc-label">航太の告白</span></a>
+        <a href="#chapter-16" class="toc-item"><span class="toc-num">16</span><span class="toc-label">眠れない夜</span></a>
+        <a href="#chapter-17" class="toc-item"><span class="toc-num">17</span><span class="toc-label">美羽のピアノ</span></a>
+        <a href="#chapter-18" class="toc-item"><span class="toc-num">18</span><span class="toc-label">千鶴、弾く</span></a>
+        <a href="#chapter-19" class="toc-item"><span class="toc-num">19</span><span class="toc-label">翔太のドラム</span></a>
+        <a href="#chapter-20" class="toc-item"><span class="toc-num">20</span><span class="toc-label">海辺のライブ</span></a>
+        <a href="#chapter-21" class="toc-item"><span class="toc-num">21</span><span class="toc-label">はなの耳</span></a>
+        <a href="#chapter-22" class="toc-item"><span class="toc-num">22</span><span class="toc-label">嵐の夜</span></a>
+        <a href="#chapter-23" class="toc-item"><span class="toc-num">23</span><span class="toc-label">手紙の束</span></a>
+        <a href="#chapter-24" class="toc-item"><span class="toc-num">24</span><span class="toc-label">翔太の帰還</span></a>
+        <a href="#chapter-25" class="toc-item"><span class="toc-num">25</span><span class="toc-label">おとのたね発表会</span></a>
+        <a href="#chapter-26" class="toc-item"><span class="toc-num">26</span><span class="toc-label">はなの歌</span></a>
+        <a href="#chapter-27" class="toc-item"><span class="toc-num">27</span><span class="toc-label">練習の日々</span></a>
+        <a href="#chapter-28" class="toc-item"><span class="toc-num">28</span><span class="toc-label">海辺のステージ</span></a>
+        <a href="#chapter-29" class="toc-item"><span class="toc-num">29</span><span class="toc-label">航太への答え</span></a>
+        <a href="#chapter-30" class="toc-item"><span class="toc-num">30</span><span class="toc-label">歌は風と一緒</span></a>
+  </div>
+
+  <div class="characters">
+    <h3>— 登場人物 —</h3>
+    <div class="char-grid">
+      <div class="char-card">
+        <div class="char-name">篠原 ゆみこ</div>
+        <div class="char-role">主人公 / シンガーソングライター・ピアノ講師</div>
+        <div class="char-desc">明るくておおらか。人の話を聞くのが上手。
+困っている人を見ると放っておけない。でもお節介ではなく、そっと歌で寄り添う。
+料理が得意（特にスープ）。泣き虫だが泣いた後すぐ笑う。
+自分の曲に自信がないが、歌うことは誰よりも好き。
+</div>
+      </div>
+      <div class="char-card">
+        <div class="char-name">海野 航太（うみの こうた）</div>
+        <div class="char-role">音楽教室の隣のサーフショップ店長 / ゆみこの幼なじみ</div>
+        <div class="char-desc">おおらかで鷹揚。ゆみこの良き理解者。
+音楽はわからないが「ゆみちゃんが歌うと波の音に似てる」と言う。
+実はゆみこに片想い中だが、絶対に言わない。
+</div>
+      </div>
+      <div class="char-card">
+        <div class="char-name">白石 千鶴（しらいし ちづる）</div>
+        <div class="char-role">ゆみこの音楽教室の生徒の母 / 元ピアニスト</div>
+        <div class="char-desc">元プロを目指していたが挫折。ピアノの音が心を刺す。
+娘にはピアノを好きでいてほしいが、自分は近づけない。
+本当は歌いたい。
+</div>
+      </div>
+      <div class="char-card">
+        <div class="char-name">篠原 はな</div>
+        <div class="char-role">ゆみこの祖母 / 元歌手</div>
+        <div class="char-desc">ゆみこに歌を教えた人。「歌は風と一緒。届く人に届く」が口癖。
+ゆみこの才能を一番信じている。
+</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <main>
+
+    <section class="chapter" id="chapter-1">
+      <div class="chapter-header">
+        <span class="chapter-number">第1章</span>
+        <h2 class="chapter-title">海風のメロディ</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>海辺の街、朝靄がまだ晴れぬ。遠くで鳩の一羽が声を上げる。篠原ゆみこは自転車にまたがり、坂道をゆっくりと滑らせて下る。</p>
+
+        <p>「ハミングなんて」</p>
+
+        <p>口の中で歌詞を考えながら、ふわりとした歌声が喉から漏れる。潮の匂いが鼻先で甘く絡む。朝露がかかったアスファルトは黒光りし、自転車タイヤに触れると微かな音を立てて広がる。</p>
+
+        <p>雑居ビルの一室。扉を開けると、ピアノが待っている。ゆみこは窓際まで歩き、朝の潮風を受け止める。「おつのたね」——この名前には温かさと静けさがある。子供たちが来るまでの間、彼女は一人で音符を紡ぐ。</p>
+
+        <p>「ピアノに話しかける」</p>
+
+        <p>ゆみこは弾く前に必ずそう呟いた。小さな鍵盤の上では指先が踊る。耳元で鳴り響くメロディーは海風のように優しく、波打ち際で揺れる光を捉えたかのような透明感がある。</p>
+
+        <p>「今日も一日が始まる」</p>
+
+        <p>扉を開けたときと変わらない静寂に包まれている教室を見渡し、ゆみこは深呼吸する。小さな音が聞こえてくる——それは子供たちの足音ではない。まだ誰もいないこの空間だけの声だ。彼女はさらに一曲弾く。</p>
+
+        <p>カフェで週末ライブを行うためのチラシ作りを手に取りながら、「新曲、どんな歌詞にする？」と自問する。頭の中では無数のフレーズが踊り出すが、まだ形にはなっていない。「言葉にしてみよう」</p>
+
+        <p>昼下がりになりゆく窓際で、彼女は白いスクラップブックを開き、鉛筆を握る。</p>
+
+        <p>「新曲」</p>
+
+        <p>その言葉だけが静けさに浮かぶ。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-2">
+      <div class="chapter-header">
+        <span class="chapter-number">第2章</span>
+        <h2 class="chapter-title">泣かない子</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>春の午後の暖かな日差し、教室の中ではピアノと子供たちの声が響き合う。窓から見える外には緑色に覆われた街並みが広がっている。桜の葉はまだ小さく、風に乗って軽やかに揺れていた。</p>
+
+        <p>篠原ゆみこは自分の小さなピアノ教室「おとのたね」で一日が始まる午後の時間帯を過ごしていた。「美羽ちゃん」という名前の7歳の女の子が今日もレッスンにやってきている。彼女の白い肌と黒髪、そして青い瞳から一瞬でもその目を見つめると、思わず心地よい風を感じてしまう。</p>
+
+        <p>「今日は何曲練習しましょうか？」</p>
+        <p>美羽は少し緊張した様子で頷く。</p>
+        <p>窓ガラスを春の柔らかい光がきらりと揺らせた。教室の中には花びんから漂う小さな香り、そしてピアノ音色との交錯する息づかい。</p>
+
+        <p>「美羽ちゃんは上手に弾けますね」</p>
+        <p>ゆみこは子供らしい視線を覗くように微笑んで言った。</p>
+        <p>しかし彼女の表情からは、まるで何か欠けるような寂しさが微かに浮き上がっていた。「音楽と心の距離」という言葉が頭の中に現れる。</p>
+
+        <p>「でも美羽ちゃん。これだけ上手な弾き方をする子にしては…少し物足りないというか...」</p>
+        <p>ゆみこ自身もそれが言いたくないことを知っている。</p>
+        <p>窓から差し込む光を浴びて、彼女の茶色い髪がわずかに輝いていた。</p>
+
+        <p>「音楽って心からの声で鳴らすものだから…」と静かな声で続ける。</p>
+        <p>美羽は青い瞳を見開き、「間違えないように」という言葉が出るのを我慢していた。「千鶴お母さん」がそう言ったからだ。彼女もまたピアノに触れるのが苦手な元プロを目指した女性だった。</p>
+
+        <p>「それじゃあ、今日は特別にね…この曲を作っちゃうよ！」</p>
+        <p>美羽は驚いた表情でゆみこと目を合わせる。</p>
+        <p>教室の外からは桜色が風に乗って通り過ぎていく。彼女たちの会話と笑い声の中で春の訪れを感じた。</p>
+
+        <p>「え？何の曲ですか？」美羽は興奮気味に尋ね、その瞳から初めて感情が滲んでいた。</p>
+        <p>窓ガラスを日差しが明るく照らし、「ゆみこ先生」の言葉は彼女の心の中に新たな扉を開こうとしている。</p>
+
+        <p>「変な歌だよ。でも君も一緒に作ろう！ 一緒に笑いながら弾きましょう！」</p>
+        <p>美羽が初めて声を出して笑った。</p>
+        <p>その笑顔は教室全体に広がり、窓ガラス越しの空にも伝わるかのような透明感があった。</p>
+
+        <p>隣室から千鶴さんが窓際で美羽ちゃん達の様子を見守っていた。彼女の表情には一瞬だけ揺らぎがある。</p>
+        <p>「泣かない子」という言葉が頭を過ぎったその瞬間、彼女は静かな息を吐き出す。</p>
+
+        <p>空気が変わるように、千鶴さんの視線も柔らかさを取り戻していた。「美羽ちゃんの声」が彼女の心に新たな光を灯すように。</p>
+        <p>教室の中では、ゆみこと美羽の笑顔が風に乗って桜色の街並みへと広がっていく。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-3">
+      <div class="chapter-header">
+        <span class="chapter-number">第3章</span>
+        <h2 class="chapter-title">サーフショップの隣人</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>夏日の太陽が街を黄金色に染め上げる午後、篠原ゆみこは教室で汗ばんだ顔を指先で拭っていた。窓から漏れる熱い風が肌をくすぐり、遠くまで広がっている青い空を見つめる。</p>
+
+        <p>「お前の隣のサーフショップだよ」</p>
+
+        <p>航太の声と共に、かき氷と紙コップが手渡された。ゆみこの手元にその寒暖の対比は妙な感覚を残す。</p>
+
+        <p>屋上に出ると、海からの風が髪を揺らした。地平線では夕暮れが始まり、天高く昇る太陽が薄い雲から金色と赤色を放つ。二人は黙ってかき氷のスプーンを持ち、それぞれの視界で異なる光景に目を奪われていた。</p>
+
+        <p>「新曲できた？」</p>
+
+        <p>航太が口元だけ笑う。「歌詞が浮かばない」ゆみこもまた微苦笑して答えた。海からの風はその答えを包むように軽く二人を見回す。</p>
+
+        <p>「海見てれば、きっと浮かぶだろ」と彼の目は水平線へ向けられていた。</p>
+        <p>波音と遠吠えが一つになるような日差しの中、航太はゆみこの横顔だけをじっと見つめていた。しかし、その視線を感じたのはゆみこではなくただ海風だけだった。</p>
+
+        <p>二人には余裕があった。言葉よりも空間に語りかける力がある。</p>
+        <p>「あんたら、本当に仲いいね」と誰かが通りかかると呟く声も風と共に消えていった。</p>
+        <p>空はゆっくり色を変えるうち、サーフボードの白さが対比する青海へ移る。</p>
+
+        <p>ゆみこもまた視線を向けた。彼女は何度見てもその眺めに心を奪われてしまう。「ここから見える景色」という言葉にはどんな歌詞よりも深遠な意味があった。</p>
+        <p>「そうだね、いつもそう思ってる」</p>
+
+        <p>二人の間に広がった沈黙は風と共に海へと吸い込まれていく。時間だけがゆっくりと流れ、それは波の打ち寄せる音と共鳴していた。</p>
+
+        <p>かき氷もすっかり溶けた頃、陽光が空から水面に一筋垂れ落ちてきた。「あーもうそろそろ閉店だな」と航太は立ち上がりながら呟いた。</p>
+        <p>「また明日でね」</p>
+
+        <p>彼の背中を見送るゆみこ。その横顔には少し寂しげな表情があった。</p>
+
+        <p>青と赤が混ざり合い、空が橙色へ溶け始めた夜に、音楽教室の窓ガラスは静かにつきあたりを向けていた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-4">
+      <div class="chapter-header">
+        <span class="chapter-number">第4章</span>
+        <h2 class="chapter-title">おばあちゃんのスープ</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>日曜日の朝、太陽がまだ高みには昇らない薄暗い時間帯。空気には微かな露の匂いが漂っていた。篠原ゆみこは古い時計を見つめ、その指針が一つまた一つと動き出す音を聞きながら身支度を整える。朝食に用意したのは昨日作って冷蔵庫で寝かせていたスープである。具材の野菜たちがじんわり色濃く染まった姿は、まさに夜明け前の静寂さそのままだった。</p>
+
+        <p>小さなトレイに乗ったスープとパンを手に、ゆみこは玄関先から庭を見渡す。海が青い光を放ち始めているのが見える。潮風と共に夏の朝空が少しずつ温かくなり始める。祖母のはなの家までは歩いて15分ほど。</p>
+
+        <p>「おばあちゃん、今から行くよ」</p>
+
+        <p>はなと話しながらゆみこは歩き出す。青い海辺の道を進むたびに波の音が耳に届く。潮騒とは異なる静かな朝食への予感と共に、ゆみこの心には穏やかさが広がる。</p>
+
+        <p>篠原家へと近づけば越前の土器のような古い花瓶から生けられた草花たちが目に入る。赤いバラの蕾もそろそろ開く頃だろう。扉を開ける音は静寂を揺らすような微かな響きで、そこからの景色もまたゆるやかに変化していた。</p>
+
+        <p>「おばあちゃん？」</p>
+
+        <p>部屋から声が返ってくるまで少し時間がかかる。年齢を感じさせるゆっくりとした足取りの後、老人らしい微笑みと共に白髪のお婆さんが現れる。「あら、今日は早いね」笑顔にはいつもの皺があったが、その奥にちらりと見える寂しさはゆみこの心を揺さぶる。</p>
+
+        <p>二人で台所へ移動するとまずはゆみこからスープの話を始める。具材を水洗いする音、包丁を入れて野菜たちを細かく切っていく様子が静かな朝を彩っていた。「おばあちゃんは昔プロを目指したんだよね」と話すと、「そうだね。だけどもう古いよ」彼女の声には過去への一抹の後悔が混ざっている。</p>
+
+        <p>「でも、歌って楽しいでしょ？」</p>
+
+        <p>台所では二人の会話を彩るようにスープの出汁がじんわり染み出す様子も見える。「そうだ」とはなが答える。静寂を破ったその一言には心地良さと同時に一抹の切なさがあった。</p>
+
+        <p>「ねぇ、歌う？」</p>
+        <p>ゆみこからの提案に、「おばあちゃんも昔よく歌っていたんだよ」</p>
+
+        <p>台所で二人とも椅子から立ち上がり、音もなく窓が開く。潮風と共に朝焼けが始まり、その光は柔らかく室内を包む。「それじゃ」というのはなのが始める。</p>
+
+        <p>「遠い空へと向けて</p>
+        <p>君の声届けるさ」</p>
+
+        <p>台所の中で彼女の低い歌声が響き渡る。それは時間が止まったような静寂の中での歌だった。「一緒に！」ゆみこも合わせてハモり出す。二人の声が重なり合う瞬間、心地良い感動で胸いっぱいになる。</p>
+
+        <p>はなのは昔から言ったんだって、「歌は風と一緒」だってさ。</p>
+        <p>「届く人に届ける」</p>
+
+        <p>台所に響き渡る歌声と共に、ゆみこの表情には微笑が浮かぶ。しかし同時に、少しの寂しさも見て取れた。「おばあちゃん、最近耳遠いね」と言う声こそ静かなものだった。</p>
+
+        <p>はなは笑顔を保ちつつ、「そうかい？」と呟いた。</p>
+        <p>「でも大丈夫だよ」</p>
+
+        <p>二人でまた共に作り出すスープ。その香りが台所の空気を包み込む。「ねぇ、ゆみこも歌ってみて」と言うのはなしの声にはいつもの優しさがあった。</p>
+
+        <p>夏の日差しが屋根から透けて入ってくる時間帯は、まだ涼しい風と共に静寂さに満ちていた。台所の中では二人がまた共に歌声を響かせている。</p>
+        <p>空と波音だけが聞こえる空間の中で、ゆみこの心も穏やかになっていく。</p>
+
+        <p>篠原家にはいつものように朝の訪れがあった。しかし今日のそれは特別な何かと共に始まったようだった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-5">
+      <div class="chapter-header">
+        <span class="chapter-number">第5章</span>
+        <h2 class="chapter-title">商店街の孤独</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>春の暖かな日差しが商店街に広がる。道行く人々の足元には小さな花びらが散り、路面店からは温かいコーヒーとパンの香ばしい匂いが漂う。八百屋「たなかや」はその中でも目立つ存在で、青々とした緑色の葉っぱと共に店内から溢れ出る新鮮な果物たちが観光客を惹きつけていた。</p>
+
+        <p>しかし今日だけ特別だ。「たなかや」ではそれほど多くの人びとを見かけることはない。店頭には野菜も果物もない。代わりに奥深くのほうで、一人のおじさんが静かに立っているのが見える。その名は鈴木さん。60歳を過ぎてから妻と共にこの商店街の一端を担っていたが、先月、突然亡くなった妻との悲しみの中で店を開けることすら難しくなった。</p>
+
+        <p>ゆみこは今日も普段通り「たなかや」へ足を運んだ。「今日は何買った？」と店内に声がかかった。それはいつものご近所さんたちだ。しかし鈴木さんの表情は、いつもよりもさらに細かく刻まれているように感じられた。「大丈夫ですか？」「元気にしてますよ」と答えるが、その言葉には力がない。</p>
+
+        <p>ゆみこは店の前で立ち尽くした。「もう少し話しかけてみていい？」と鈴木さんに尋ねた。彼女は何度も頭を下げる。「もちろん、どうぞ」</p>
+
+        <p>「最近、何か楽しいことありますか？」「何もありません」と答える鈴木さんの声が店内に響き渡る。その言葉には、決して嘘ではない真実性があった。</p>
+
+        <p>それでもゆみこは諦めなかった。彼女自身の歌を思い出した。「大丈夫ですか？」と問いかける代わりに「あなたの奥さんが好きだった曲を歌ってもいいでしょうか」と鈴木さんに尋ねる。鈴木さんは静かに頷いただけ。</p>
+
+        <p>ゆみこの声は、店内ではなく外に出すことに決めた。「たなかや」の前に立つ彼女は口ずさむように楽譜を見ずに歌い始めた。風が吹き抜けてくると同時に、それが自然な波のような旋律を奏でる。鈴木さんはその歌声に耳を傾けている。</p>
+
+        <p>「大丈夫ですか？」という言葉よりも、「あなたの奥さんが好きだった曲」の方が遥か彼の心に届いた。「ここにもう一度歌ってもいいでしょうか」と再度尋ねると、鈴木さんも頷く。彼女は静かな商店街でさらに深く思いを込めて歌った。</p>
+
+        <p>その歌声がやんだとき、鈴木さんがトマトを握っていた。それは手元にあったものだ。「これをどうしますか？」とゆみこに尋ねるのだが、それ以上何も言葉がないまま、彼は涙を流しながらトマトを強く握った。</p>
+
+        <p>遠くで子供たちが笑い合っている声が聞こえ、そこには春らしさがあった。しかし「たなかや」前では特別な出来事が起こっていた。「大丈夫ですか？」ではなく、「あなたの奥さんが好きだった曲」という言葉と共に届いた歌声は鈴木さんの心に響き続けている。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-6">
+      <div class="chapter-header">
+        <span class="chapter-number">第6章</span>
+        <h2 class="chapter-title">カフェライブ</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>朝露がまだ地べたに光る。カフェ「風の丘」の庭先で、小さなテーブルと椅子が日陰を作っている。店内から流れるコーヒー豆の芳醇な香りが外まで広がっていた。</p>
+
+        <p>今日も明け方には雲行きが怪しくなり、雨粒を預けてきたかのように湿度が高い朝だった。ゆみこは制服に薄いジャケットを羽織ってカフェに向かった。手袋とマスクで顔の表情を見えにくくしながら、彼女はいつも通り店内に入ると、カウンター奥にある小さなステージへ向かった。</p>
+
+        <p>ピアノの鍵盤が朝日を受けながら微かに光っている。「海風のメロディ」という新曲を今日から披露する。ゆみこは楽譜を開き、深呼吸をして指先を冷やした。客席には20人ほどの人々が居並んでいる。</p>
+
+        <p>「雨上がりのような空気感ですね」隣に座った航太があけおわびの挨拶の中で言った。「でも曲が始まるからには、雲も消えてくれるでしょう」</p>
+
+        <p>ゆみこは微笑んで頷いた。彼女の視線は一人の人間に向けられていた。30代前半と思われるサラリーマンが真剣な表情でピアノに向かって座っている。顔色一つ変えず、ただ静かな沈黙を保っていた。</p>
+
+        <p>「海風のメロディ」ゆみこは指先に力を込めて曲が始まった。「波のように心ここに揺れ動き」と歌い出し、その声が店内全体で響き渡る。彼女の歌声は穏やかだが力強い。雲間から差し込む朝日を浴びながら、窓の外では海からの風音と混じり合っていた。</p>
+
+        <p>曲中、サラリーマンの視線がゆみこの顔に向けられていたが、それ以外は何も変化はなかった。「大丈夫ですか？」誰かから聞こえた声。しかし彼を気にするでもなく、むしろ歌い続けることへの意欲が高まっていた。</p>
+
+        <p>曲が終わった後、客席の静寂が更に深まる中で、サラリーマンの真っ赤な目と視線がゆみ子を見た。「もう一曲お願いします」声は小さなだけれど力強い。それは心から湧き出る感情そのものだった。</p>
+
+        <p>「分かりました」と応えた彼女は微笑んでピアノに触れた。新たな曲が始まる瞬間、誰も口を利かないでただ聞いている。</p>
+        <p>その後の静けさが一層深く、ゆみこと客との間に息づいたのは何か大切なものが確実に生まれつつあるような感じがした。</p>
+
+        <p>カフェ「風の丘」には雨上がりのような空気感があった。朝露から乾き始める石畳を踏む音もまた聞こえてくる。</p>
+        <p>その先は、曲の余韻と共に続き……</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-7">
+      <div class="chapter-header">
+        <span class="chapter-number">第7章</span>
+        <h2 class="chapter-title">届かない歌</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>青空の下、海風が髪に絡まる。雑居ビルの3階にある音楽教室「おとのたね」前で、篠原ゆみこは窓から翔太を見つめている。中学1年生と思しき少年だった。細身で肩までの長さまで伸ばした黒髪が風になびく。</p>
+
+        <p>彼の近くにいた中学生たちが笑いながら去り、教室前の路上には静寂が支配していた。</p>
+        <p>「おはよう……」</p>
+        <p>声をかけようと口を開けた瞬間、翔太はゆみこから視線を逸らし、歩き出した。彼は何度もこの場所を行ったり来たりしている。</p>
+
+        <p>ピアノの鍵盤に指先を置くと、明るいメロディーが室内へ広がった。</p>
+        <p>「歌えるんだよ」と自分の才能を見つめながらそう呟いた。音は空間を超えて翔太のもとに届けられるはずだった。</p>
+
+        <p>だが今日も彼には響かない。曲終了後、教室のドアを閉めたときまでに少年の姿は消えている。</p>
+        <p>雨上がりのような澄みきった空気の中、ゆみこ一人が教室の中にいた。「もう一回」「もっと明るく」──自分が聞かせるためだけに。</p>
+
+        <p>海沿いを吹く風には微かな塩味。遠くで漁船のエンジン音と鳴り響く波の揺らめき。</p>
+        <p>「翔太くん、また来たね」と声をかけるが、「うるせえ」と返された。「別に」の一言だけで少年は去っていった。</p>
+
+        <p>彼の背中を見送った後も教室前には誰もない。ただ風と海だけだった。</p>
+
+        <p>航海上でサーフボードを持ち上げながら歩いている。</p>
+        <p>「何だよ、また翔太のことか？」</p>
+        <p>「うん……でもいつもこの近くを通るんだよね」</p>
+        <p>「無理に届けようとするなよ」と海野航太は言った。「待てばいい。本人が来るまで」</p>
+
+        <p>「でもわたしは待てないタイプだから……」「それがゆみこさんだよ」「そうかもね」彼の言葉を聞きながら、ゆみ子もまた自分が歌い続ける理由を見つめ直していた。</p>
+
+        <p>窓から見える空に雲がちらりと影を落とした。潮風が強くなり始めている。</p>
+        <p>「翔太くん……何でダメなんだろ？」</p>
+        <p>自分の声すら届かないような静けさが教室の外側へ広がった。「別に」の一言だけは、何度も耳鳴りのように反響する。</p>
+
+        <p>音楽教室の内側ではピアノの調律を整える音色と、ゆみこ自身の呼吸音。</p>
+        <p>彼女一人で歌い続けた夜。曲終えると静寂が部屋一杯に広がる。「翔太くん……」</p>
+        <p>心の中で誰かに向けて声をかけた。</p>
+
+        <p>明け方にはまた青空が広がっていた。窓から見える景色はいつも通りだった。</p>
+        <p>「待つって言っても、いつまで？」「何年？」そう問いながらピアノの鍵盤に指先を置くと、再び新しいメロディーが始まった。</p>
+
+        <p>海風は遠ざかる波音と共に歌い続けた。「海風のメロディ」が静寂を破る。</p>
+        <p>「君のために歌ってるんだよ」</p>
+
+        <p>窓ガラス越しに見えたのは青白い朝日だけ。その光線の中、ゆみ子一人で歌う声とピアノは響き渡った。</p>
+
+        <p>教室前の通りには誰もいない。ただ風が吹くだけであった。</p>
+        <p>「翔太くん……」</p>
+        <p>最後の音符と共に静寂へ戻る。「君を見つけるために、もっと強く届けよう」</p>
+
+        <p>窓ガラスに朝日が映り込む頃、遠くで鳴り響く波打ち際の音だけが聞こえていた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-8">
+      <div class="chapter-header">
+        <span class="chapter-number">第8章</span>
+        <h2 class="chapter-title">雨の踏切</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>雨粒が細い糸の如く降り注ぐ。路面にはまだ水溜まりはないが、歩行者の靴から上がってくる湿った土と混ざる石鹸の香りに敏感な鼻腔は既に春末特有の匂いを察知する。曇天による薄暗さの中でも光る透明感を持つ雨粒が路面で弾け散る音、それが耳朶の中で反響し続ける。</p>
+
+        <p>踏切の真ん中にある小さなベンチ。篠原ゆみ子はそこで立ち止まり、傘も開かず眺めを遮断機に向ける。</p>
+        <p>「早く来ないかな……」彼女がひとりごちるように呟く声と共に雨粒を受け止めている髪から水滴が転がり落ちる。</p>
+
+        <p>背後で聞こえた小さな足音に振り返ると、白石千鶴の姿があった。傘も開かず、濡れたロングコートを揺らしながら。</p>
+        <p>「ここでは傘を開けないんです……」</p>
+        <p>その言葉だけが空気中で短い弧を描きながら二人を行き来する。</p>
+
+        <p>遮断機が降りる音と同時に雨粒の勢いも増す。水しぶきに包まれた周囲は一瞬静寂になる。</p>
+        <p>「今日は遅れてますね」千鶴がつぶやいた。</p>
+        <p>「え？あ、うん……いつもより少し」とゆみ子は答えつつ、再び遮断機を眺める。</p>
+
+        <p>彼女の眉間に微かな不満の皺が現れ、その横顔から視線を外した時、千鶴が小さく息を漏らす。</p>
+        <p>「あんな音楽聞かされた日には……」</p>
+        <p>言葉はそこで止まり、代わりに雨粒が再び路面で跳ねる。水と石鹸の香り。</p>
+
+        <p>静寂の中でゆみ子の鼻歌が始まる。「さよなら」というフレーズだけが繰り返されながらも音符を弾けるように空気中を舞う。</p>
+        <p>その歌声に反応するかのように千鶴が身震いした。彼女の眉間からは深い愁嘆と無言の苦悩が読み取れる。</p>
+
+        <p>「やめてください」と、きつい口調で千鶴は言った。</p>
+        <p>ゆみ子もまた驚いたようにその瞳を大きく開く。「なぜ……？」</p>
+        <p>千鶻が目元を手で覆いながら身を震わせる。雨粒が彼女の指に触れて溶ける。</p>
+
+        <p>「音楽が辛いんです」とつぶやき、その声は静かな嗚咽へと変わった。</p>
+        <p>ゆみ子の視線があらぬ方向を見ている千鶴の方角に向く。「でも……私」</p>
+        <p>言葉を口にする前に彼女自身もまた眉間に皺を作る。困惑が顔全体に広がる。</p>
+
+        <p>雨粒が増えたのか、二人を取り巻く水しぶきは今や音の壁と化していた。</p>
+        <p>「千鶴さん……」とゆみ子は何度かその言葉を重ねて呟く。「どうして？」</p>
+        <p>しかし彼女の問いには答えがない。ただ静寂が続く。</p>
+
+        <p>路面に落ちた雨粒の一つ一つから水しぶきがあがる。それが二人を取り囲む壁の中で微かな音波となって広がっていく。</p>
+        <p>「これからも歌い続けます」とゆみ子は言った。「誰かを助けられるかもしれない……」</p>
+        <p>千鶴の方を見ると、彼女はもう一度涙に潤んだ目で自分を見るだけだった。</p>
+
+        <p>遮断機の上部にある青いランプがゆっくりと動き出し、降りた鉄扉と共に雨音もまた遠ざかる。</p>
+        <p>ゆみ子は再び踏切を渡る電車を見つめる。千鶴の方へ振り返ると彼女はもう傘を開き、静かに去っていった。</p>
+
+        <p>水しずくが石畳から弾けて光の粒になる間もゆみ子は足元を見続けた。「音楽……辛いとは」と呟いた声だけが辺り一面で響いていく。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-9">
+      <div class="chapter-header">
+        <span class="chapter-number">第9章</span>
+        <h2 class="chapter-title">弾かない日</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>雨粒が乾きかけたアスファルトに小さな音を立て、波打ち際の砂浜で消えていく。海風が髪の毛をかすめて通り過ぎる。篠原ゆみ子は街路樹の陰から港の方へと足早に歩く。道端にあるカフェでモーニングコーヒーを一口飲んだ。甘い香りが鼻腔を撫で、唇には微かな熱さが残っていた。</p>
+
+        <p>音楽教室「おとのたね」の鍵は握ったまま出勤時間まで放っておくつもりだ。</p>
+        <p>ゆみ子はその日、指一本動かすことを拒否した。ピアノを開けない。生徒たちに曲を教えない。ただ、海を見つめ続ける。</p>
+
+        <p>航太が気になったのか、教室の扉が開き音楽室から顔を出す。「大丈夫？」</p>
+        <p>「うん」と微笑んでしまう。</p>
+        <p>「何かあったら教えてくれよ」彼はそう言って去っていった。背中に広げたサーフボードを抱えて、いつものように海へ向かっていく。</p>
+
+        <p>空には薄い雲が流れている。波の音だけ耳に響く。ゆみ子もまたその潮騒の中で自分の心を探る。</p>
+        <p>「さよなら」</p>
+        <p>過去の言葉が蘇ってくる。千鶴の涙と、その切なげな声。雨粒はいつから顔を濡らしていたのか。</p>
+
+        <p>電話の向こうではなさんが待っていた。「どうしたの？ 少し寂しそうだった」</p>
+        <p>「歌で人を傷つけちゃったかもしれない……」</p>
+        <p>線路脇に咲くコスモスが風になびいている。はなしんしゃ、と彼女。</p>
+        <p>「花だって散ることもあるでしょう。でもね、ゆみ子ちゃん。風が止んだらもっと寂しいと思うの」</p>
+
+        <p>言葉を失う。</p>
+        <p>海辺の道端で立ち尽くす。</p>
+        <p>波一つ立つたびに胸から込み上げてくるものが抑えられない。</p>
+
+        <p>青い瞳は空を見ているようでいてどこか遠くを見るようだ、その奥には涙が光る。風が音もなく吹き抜けていく。砂浜を這う水の線、消えていく足跡。</p>
+        <p>「寂しい……」つぶやく彼女の声は静けさに溶けるようにして失われていく。</p>
+
+        <p>ゆみ子の肩から一滴だけ涙が落ちた。それが風に乗って波打つのを見て、はなさんは何も言わずに電話を切った。砂浜で音楽教室の鍵を受け取る。</p>
+        <p>「大丈夫だよ」と誰かに言って彼女は海へと歩き出す。</p>
+
+        <p>空には薄い雲が流れていく。潮騒だけ耳に響く。青い瞳、その奥にある光。「歌ってたからこそ感じられたんだ」</p>
+        <p>波一つ立つたびに風を追いかけてゆく。</p>
+        <p>砂浜で音楽教室の鍵を受け取る彼女はまた海へと歩き出す。</p>
+        <p>「大丈夫だよ」と誰かにそう言って。</p>
+
+        <p>遠ざかる足音が、徐々に消えていく。潮騒だけ耳に響く。青い瞳、その奥にある光。「歌ってたからこそ感じられたんだ」</p>
+        <p>波一つ立つたびに風を追いかけてゆく。</p>
+        <p>砂浜で音楽教室の鍵を受け取る彼女はまた海へと歩き出す。</p>
+
+        <p>「大丈夫だよ」と誰かにそう言って。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-10">
+      <div class="chapter-header">
+        <span class="chapter-number">第10章</span>
+        <h2 class="chapter-title">翔太の音</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>雨粒が窓ガラスの外側に小さな音符を落とす。ピアノの弦から漏れる音色、静寂の中で響き渡る。教室の中には潮風の匂いが漂っていた。</p>
+
+        <p>篠原ゆみこは白いブラウスの袖で髪の毛をくるんでいた。雨粒にぬらされた窓ガラス越しに見える灰色の空。「今から何が始まるのかな」と思わず呟く声も、ピアノの音と共鳴する。</p>
+
+        <p>扉が軋んだ。小さな足音が遠ざかり、また近づき、そして止まった。</p>
+        <p>静けさを切ったのは雨粒の一滴だった。</p>
+
+        <p>指先でリズムを取り始める少年。その手は震えている。篠原ゆみ子の視線が彼に向いた瞬間も触れ合うことはなかった。「翔太」という名前と同時に、鼓膜越しに聞こえる息遣い。</p>
+        <p>雨粒が窓ガラスを叩く音。</p>
+
+        <p>ピアノを開ける鍵盤から漏れる曲調。静かだが、力強いリズム。少年の指先は揺れ続けている。それを感じ取りゆみ子も同じリズムで伴奏が始まる。</p>
+        <p>雨粒が窓ガラスを打つ音。</p>
+
+        <p>篠原翔太の手がピアノに向かい始める。</p>
+        <p>静けさの中、二人の呼吸が一つになる瞬間。</p>
+
+        <p>「今日もまた来るね」と言ったのは彼女ではなく曲だった。雨粒が窓ガラスに降り注ぐ。潮風と混ざったその匂いは少年を包み込む。</p>
+        <p>雨滴が黒ずんだアスファルトで弾け、再び雨粒となって落ちていく。</p>
+        <p>ピアノの音色、それが二人を繋いでいた。</p>
+
+        <p>篠原ゆみ子の指先。それから篠原翔太の手。触れ合うことはないけど、同じリズムに揺れる。一拍目が曲を紡ぐ線となり、それは雨粒のようにふわりと空へ昇っていく。</p>
+        <p>少年は黙って聴き続けた。</p>
+
+        <p>窓ガラス越しにあるのは灰色の空だけだった。しかし、音色から聞こえてくるのは青い波のしずくだ。「また来てくれたね」と言っても曲そのものが翔太に語りかけているかのように思えた。</p>
+        <p>雨粒が窓ガラスを打つ。</p>
+
+        <p>少年の指先は震えながらも揺れ続けた。それから静まり返る。</p>
+        <p>ピアノの音色、それが二人を繋いでいた。そしてまた一つ始まる。</p>
+        <p>その瞬間だけ二人を見ていた風。</p>
+
+        <p>空気が止まったかのように思えたが、それはただ雨粒と共に時間が流れていく様子だった。「今度も来てくれてありがとう」と言わずに、ゆみこは曲の中で翔太と話していた。</p>
+
+        <p>それから彼の手を離れた音色。それがまた一つ始まる季節へ。</p>
+        <p>窓ガラスに残る雨滴が揺れる。</p>
+
+        <p>灰色の空を見上げた篠原ゆみ子もまた同じリズムで息をしており、その呼吸はピアノと重なっていた。</p>
+        <p>少年の手が再び動き始めた。</p>
+
+        <p>音色から聞こえてくる青い波。それが二人を繋いでいた。</p>
+        <p>雨粒に包まれる窓ガラスの向こうには灰色の空しかなかったけど、篠原ゆみ子はその曲を通じて翔太と語り合っていた。</p>
+
+        <p>ピアノからの音色が再び静まり返った時。それは二人がまた一つ始まる季節へと旅立つ瞬間だった。</p>
+        <p>雨粒が窓ガラスを打つ音。</p>
+
+        <p>青い波のしずく、それが聞こえてきたのは灰色の空だけだったけど、篠原ゆみ子はその曲から翔太に語りかけていた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-11">
+      <div class="chapter-header">
+        <span class="chapter-number">第11章</span>
+        <h2 class="chapter-title">千鶴の過去</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>春の夜、カフェ「風鈴」という名前の店が薄暗い中で静かに灯りを放っていた。外では細かい雨粒が降っており、道路には反射する明かりだけが微かな光を散らしていた。店内は静寂の中、優しく流れるジャズの旋律と淹れたてのコーヒーの香りが混ざり合っている。</p>
+
+        <p>千鶴が扉を開き、そっと中に這入る。ゆみ子はいつもの席に座ってメニューを見ていた。「すみません」と千鶴が言ったとき、音楽が一瞬止まったように感じられた。カフェの中から外の雨粒を弾く音まで全て静まり返っていた。</p>
+
+        <p>「あの日……」言いにくそうだった。「すみませんでした」</p>
+
+        <p>ゆみ子は微笑んで、「大丈夫です」「何があったんですか？」</p>
+
+        <p>千鶴は頷き、椅子に座り込んだ。コーヒーのカップを持つ手が震えていた。「昔ね」と始めるように言った。「音楽大学を受験した時があるんだ」彼女の目には過去への想い出が浮かぶ。</p>
+
+        <p>「でも試験本番で……手が震えてしまって」「ノート譜も読めなかった」</p>
+
+        <p>店内の灯りに映える千鶴の表情は、静かな哀しみと懐かしさで満ちている。彼女自身がピアノを弾く光景を見たことがないゆみ子だったが、その言葉だけでも十分想像できた。</p>
+
+        <p>「それ以来……ピアノを見てると怖い」</p>
+
+        <p>雨粒に濡れた窓ガラスの向こう側では、街灯りが微かな明るさを放っていた。千鶴は語るように言った。「娘には弾いてほしい」「好きで自由に」と言いつつ、「私みたいにならないで」そう続けた。</p>
+
+        <p>「でもレッスンだけ通わせて……」</p>
+
+        <p>コーヒーの香りの中で、雨粒が窓ガラスを叩く音と重なる。千鶴は静かに続ける。「愛情も複雑」「娘には本当の自由を与えてあげたい」と彼女は目尻に涙を溜めながら言った。</p>
+
+        <p>ゆみ子は黙って頷いた後、微笑んでカップを持つ手が少し震えた。店内で流れるジャズの旋律が再び聞こえる。「私……歌うことで誰かを助けられるかな？」とつぶやくように話す彼女に千鶴も耳を傾けた。</p>
+
+        <p>雨粒は細かい音と共に、春の夜の街へ消えていった。その静寂の中でゆみ子の問いかけが響き渡るようだった。</p>
+        <p>「私……歌うことで誰かを助けられるかな？」</p>
+        <p>コーヒーの香りとジャズの旋律だけが店内に流れていた。</p>
+
+        <p>窓ガラスには雨粒がぼんやりと光っていた。千鶴は静かに頷く。「それが、できる人だよ」と言う彼女の声もまた、春の夜の風音と共に鳴り響いていた。</p>
+        <p>コーヒーを一口飲む音だけが店内で聞こえる。</p>
+
+        <p>外から少し離れた場所で、雨粒がアスファルトへ叩きつけられる。その中でもカフェ「風鈴」は静かに灯っていた。春の夜が深まるにつれて、千鶴とゆみ子との語らいもまた深いものになっていくようだった。</p>
+        <p>光るカップの中には微かな香りが漂っている。</p>
+
+        <p>雨粒を弾く音と共に店内の時計が刻む時間だけが聞こえた。「風鈴」は静かに夜への旅路を見守っていた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-12">
+      <div class="chapter-header">
+        <span class="chapter-number">第12章</span>
+        <h2 class="chapter-title">おじさんのトマト</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>桜の蕾が膨らみ始めた春先、朝露に濡れた道端には緑色の葉と赤い実が並ぶ。踏切近くの八百屋では、店主のおじさんが花束を取り出して店前に飾る光景が始まった。彼は手袋を外し指で丁寧に包み紙を剥ぐように扱う。</p>
+
+        <p>「篠原さん、お早うございますね」</p>
+
+        <p>朝日がまだ低い空高くに浮かんでいると、ゆみこは店の前を通った。「こんにちは」と返す声があいさつ代わりだ。今朝も顔色がよく、笑顔を絶やしていない。</p>
+
+        <p>「今日来たのは何かあるんですか？」</p>
+
+        <p>「いいえ、ただ通り過ぎようと思ったんですが…」彼女の言葉に続け、「あ、そうですね、いつも聞こうと思っていたことがありました」と口火を切る。「千鶴さんという方がいましたよね。子供のピアノレッスンを受けている方にその名前で送迎に来る方」</p>
+
+        <p>「ああ、そうですか」おじさんが答えた表情は少し曇りがかったようだ。</p>
+
+        <p>「先日カフェでお話をしたんですが…千鶴さんも元々プロを目指していたピアニストでした。でもそれが夢じゃなくなりましたからねえ」とゆみ子は続けた。「でも彼女は娘に好きなように弾いて欲しいと願っているんだ」</p>
+
+        <p>その言葉を聞いておじさんは、しばし黙り込む。</p>
+
+        <p>「篠原さんも歌で誰かの心を開くって言っていましたよね。それを信じてるんですか？本当に人が変わるきっかけになるものだと思う？」</p>
+
+        <p>「それができる人だと千鶴さんが思ってくれたから」と答える。「私の歌が何か一つでも変えられるなら、それはとても嬉しいことですね」。</p>
+
+        <p>朝日は上昇し、道行く人々の影を短く引き延ばす。八百屋のおじさんは店の中を見やり、「そうだね…確かに君が歌うと波のように聞こえます」と呟いた。「あの曲、女房が好きだったんだよ」</p>
+
+        <p>「どの曲ですか？」彼女の質問に頷いて答える。</p>
+
+        <p>「『星のしるべ』という曲。毎晩寝床で口ずさんでたって言ってましたね。でも…もう聞かないなあ」と言いながら笑った。「でも君が歌うと、またあの音楽が耳に入ってくるんだよ」</p>
+
+        <p>ゆみ子は微笑んでその言葉を受ける。</p>
+
+        <p>「おじさんの女房さんは、今どこに？」</p>
+
+        <p>「天国だよ」彼の声には寂しさがあった。「でもねえ…ありがとうって言ってやれたならいいんだけどなあ」と言った時、店から青い箱を持った手が現れ、「篠原さん。これどうぞ」</p>
+
+        <p>それは今日一番良いトマトを包んだものだった。</p>
+
+        <p>「おじさんの贈り物だよ」彼の言葉に頭を下げた。「ありがとうございます」</p>
+
+        <p>ゆみ子はその赤い実を受け取る手が震えていたことに気づく。そして、それをゆっくりと抱きしめた後、「また来ますね」とだけ告げて店を後にした。</p>
+
+        <p>帰路では車中で窓ガラスの外に広がる春の光景を見つめながらトマトを持った。「千鶴さんにも聞かせたいな…」彼女はそう呟き、その言葉通り自分が作曲した歌を口ずさむ。</p>
+
+        <p>音楽教室では生徒たちへのスープ配布が始まり、「今日は特製の具だくさんのトマトレッドスープです」と告げると笑顔が広まった。「今日のおまけはこのトマト、お代わり自由」</p>
+
+        <p>その光景を見ていると、ゆみ子の心の中で春の風が吹き始めそうだった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-13">
+      <div class="chapter-header">
+        <span class="chapter-number">第13章</span>
+        <h2 class="chapter-title">翔太、入ってくる</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>春の暖かな日差しが、音楽教室「おとのたね」の窓ガラス越しにさし込む。清々しい風が通り抜けていく。遠くで子供たちの笑い声と鳩のさえずりが重なって聞こえる。</p>
+
+        <p>朝から暖かだが、まだ桜の花びらがあちこちで舞っている。「おとのたね」にはいつものように小さな生徒たちが集まっていた。今日もまたゆみ子は教室に立ち、白いブラウスとロングスカート姿で弾き語りを始める。</p>
+
+        <p>「ピアノの鍵盤を撫でる指先が透けるほど細くて長い」というのが生徒たちからの評価だ。彼女の音楽には、春の暖かい日差しと共に、少し曇った空のような静けさがあった。それがまた人々の心に寄り添う。</p>
+
+        <p>教室に入ってきたのは一人の少年だった。「……別に、暇だから」翔太と名乗るその子は、ゆみこが知っている近くの中学生だ。彼自身ピアノを弾くわけでもないらしい。ただ音楽室の隅で黙って座り、誰よりも深く耳を傾けている。</p>
+
+        <p>「あの曲、なんてタイトル？」翔太が最後に教室を出るときに訊ねた。「春祭り」ゆみこはそう答えると、思わず手元を見つめてしまう。ピアノの鍵盤から指先まで細長くなっていくように感じる。</p>
+
+        <p>生徒たちが次々に行き、「おとのたね」にはいつもの静けさが戻る。「春祭り」という曲を歌い始めたときだった、翔太があそこにじっとしているのが見えた。彼の目は静かで澄んでいて、それ故にゆみ子は何も言わない。</p>
+
+        <p>教室の中ではピアノの音色だけが響いている。それは海辺の街ならではの穏やかな波のように流れる。「春祭り」を歌う度に、翔太の姿を見つめてしまう。彼はただ座っているだけで何を感じているのか？</p>
+
+        <p>陽射しがもう少し強く感じる頃だった。「あの曲、なんて名前？」と翔太が訊ねた時、ゆみ子は何も言葉が出なかった。</p>
+
+        <p>「……春祭り」何度もそのフレーズを繰り返す。彼の目は静かで落ち着いているように見える。何かを感じているのか？それともただ聞いていただけなのか？</p>
+
+        <p>「ありがとう」と言って部屋から出て行った翔太に、ゆみ子は何も言葉が見つからない。</p>
+
+        <p>教室には春色の光だけが満ちていて、窓ガラスを撫でる風は少し温かい。彼女はピアノに向かってもう一度「春祭り」を歌い始めた。「春祭り」という曲名だけではなく、それ以上何かを感じさせたのは、この教室にただ一人座っていた翔太の存在が大きかった。</p>
+
+        <p>それがゆみ子にとって予想外だったからだ。彼女はまた涙が出そうになる自分に戸惑う。何も言わずに笑顔を返すことが唯一できた。「春祭り」という曲名だけではなく、それ以上何かを感じさせたのはただ一人座っていた翔太の存在が大きかった。</p>
+
+        <p>光に包まれる教室で、「春」はゆめのように始まろうとしていた。</p>
+        <p>陽射しと風と共に。そして「春祭り」の旋律とともに。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-14">
+      <div class="chapter-header">
+        <span class="chapter-number">第14章</span>
+        <h2 class="chapter-title">サラリーマンの手紙</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>カフェの外、晴れた午後の陽光が窓際のテーブルに伸びる。コーヒーの香りと店内スピーカーから流れるBGMが混ざり合う空間の中で、ゆみこは手紙を受け取った。封筒を開ける指先が少し震えていた。</p>
+
+        <p>「カフェライブ終了後、突然届く葉書」</p>
+        <p>その文字に目を留めると同時に胸の奥で何か温かいものが広がる。</p>
+        <p>中身を取り出すと、薄い白紙一枚だけだった。</p>
+        <p>手紙は丁寧な字遣いで綴られていた。「あなたの歌を聴いた次の日、三年ぶりに母へ電話しました。」</p>
+
+        <p>ゆみこは再びその言葉を見つめている。静かな音楽が背後から流れ込む中、彼女の表情が揺らぐ。</p>
+        <p>「何故？」「なぜ私？」</p>
+        <p>そんな問いの答えなどない。</p>
+
+        <p>コーヒーを一口すする指先が少し震える。</p>
+        <p>温かさと同時に苦みが舌で広がる。</p>
+        <p>手紙に書かれていることはどれも単純な言葉だが、それは一つひとつの文字が重ねられてできた一筆だ。三年間の空白を超えて。</p>
+
+        <p>カフェを出たゆみこは海辺へ向かう道を選んだ。青い空と波しぶきの音が心地良い。</p>
+        <p>彼女は手紙を何度も読み返し、その言葉一つ一つに思いを巡らせていた。</p>
+
+        <p>「歌って良かった」</p>
+        <p>小さな声で呟く。足元には石畳の路が続いている。</p>
+        <p>海風と共に遠ざかるコーヒーの香り。</p>
+        <p>ゆみこはゆっくりと深呼吸する。「あなたがくれた一歩、私自身も進むんだわ」と心の中で言う。</p>
+
+        <p>道に迷うように徘徊しながら、最後に篠原家に向かって歩いていく。祖母のはなへ手紙について話すことにした。</p>
+        <p>「はなしょ、カフェライブで会った人に初めての歌を届けたみたい」</p>
+
+        <p>玄関先では菜園が緑色に揺れていた。「お帰りー」</p>
+        <p>声に出るとそれだけで身体全体が温かくなるような感覚。</p>
+
+        <p>テーブルに向かいながらゆみこは静かな口調で「カフェライブで会った人に初めての歌を届けたみたい」と話す。</p>
+        <p>それは誰にも見せたくないという秘密ではなく、大切に育てたい一粒の種のようなものだった。祖母のはなもそれを理解しているようで。</p>
+
+        <p>「風が通る窓辺」</p>
+        <p>はなの言葉が微かに漂う。「歌って届いたんだね」</p>
+
+        <p>ゆみこは何度もうなずき返す。</p>
+        <p>彼女自身、その瞬間に立ち会えたことを感謝していた。それが誰を救い助けたのかわからない。</p>
+
+        <p>祖母の微笑む横顔を見つめると、「はな」と呼びかけて口を開く。「私の歌が届いたんだね」</p>
+        <p>それは少し照れ臭さも混ざった言葉だった。</p>
+        <p>「あなたが作った風、遠くまで飛んでいったみたい」</p>
+
+        <p>二人でコーヒーを飲みながら過ごす時間。その中にある温かさと安心感はかけがえのないものだ。</p>
+
+        <p>ゆみこは何度もうなずき返した。「それが歌い続ける理由」</p>
+        <p>それは誰にも言葉にする必要はない。</p>
+        <p>ただ、今日もまた彼女は音楽教室「おとのたね」に向かって歩き出す。青空と波しぶきの匂いと共に。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-15">
+      <div class="chapter-header">
+        <span class="chapter-number">第15章</span>
+        <h2 class="chapter-title">航太の告白</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>夏の夜風が肌を撫でる。海辺に吹き抜けてくる潮騒、混ざった花火大会の人波と汗の匂い。星月りもなく暗闇が切り裂かれるように光る瞬間。航太はゆみこを誘って到着した。</p>
+
+        <p>「ここ、綺麗だね」と彼女は小声でつぶやく。</p>
+        <p>その言葉に応えるように、遠くの海から打ち上げ花火が始まった。「ぼん！」と地響きと共に黒い夜空が赤色に染まる。一瞬だけ二人を照らす。</p>
+
+        <p>「ゆみちゃん」と航太は隣を見た。「今日来たのは何かあった？」</p>
+
+        <p>彼女の顔がほんの少しだけ曇った。「うーん、別に特別なことはないね」</p>
+        <p>するとまた一つ打ち上げられ、「スパーク！」と金色の花火が散る。</p>
+        <p>「でもさ」と航太は言葉を続けた。笑いながらも少し本気げだ。</p>
+
+        <p>ゆみこは驚いたように見返した。「何？」</p>
+
+        <p>ここで彼は息を止めたような間があった。そして静かに、しかし決然と言った、「君の歌……好きなんだ」</p>
+        <p>その瞬間には風が止んだようだった。</p>
+        <p>「ありがとう」とただ答えるしかなかった。</p>
+
+        <p>航太も黙り込んだ。「でもね」「そうだよ」と笑顔を見せた。</p>
+        <p>その手の動きだけは真剣そうに、ゆっくりと頬を撫でる。</p>
+
+        <p>花火大会特有の大音響。しかし二人には静寂が聞こえた。</p>
+        <p>「返事はいらないよ」航太は何度も何度も繰り返した。「ただ知ってほしかっただけ」</p>
+
+        <p>海の波打つ音だけが彼女の耳に届いた。打ち上げられ続ける花火、それを照らす光。</p>
+
+        <p>その光の中で彼女を見ると、「君の歌以外にも好きなんだよ」と静かだが強い声で続けられた。</p>
+        <p>それでもまた返事をすることができなかった。</p>
+
+        <p>花火大会は続いていく。笑い声と拍手が遠くから聞こえてくる。</p>
+        <p>しかし二人にはそれは、まるで別の世界のように感じられていた。</p>
+        <p>航太も何も言わずにただ静かに見つめているだけだった。</p>
+        <p>「今度こそ弾き語りライブ行こうよ」</p>
+        <p>その提案を聞きながら、彼女は初めて自問した。</p>
+
+        <p>海の色が少しずつ変わり始める。青から紺へとゆっくり移ろいゆく夜の終わり。</p>
+        <p>航太の手元に視線を落とした。「ありがとう」と再び言った。</p>
+        <p>しかしもう何も返す必要がないようにも感じられた。</p>
+
+        <p>遠くで打ち上げ花火が始まった。</p>
+        <p>その光が彼女の頬を照らした。一瞬だけ、しかしそれだけで十分だった。</p>
+        <p>それからまた二人は黙って並んでいた。</p>
+
+        <p>夜風の音と波の音。それは静かな海辺に響き続けた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-16">
+      <div class="chapter-header">
+        <span class="chapter-number">第16章</span>
+        <h2 class="chapter-title">眠れない夜</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>夜半の町は静かだった。月が雲の中を彷徨い、街灯だけがゆらめきながら薄暗さを紡いでいた。遠くから聞こえる波打ち際の音と時折車が通り過ぎる微かなエンジン音。海風が窓ガラスに触れて、小さなしずくのように転がり落ちていく。</p>
+
+        <p>篠原ゆみこは寝台を離れ、ベッドカバーごしに冷たい床を感じながら身を起こした。夜の静けさの中で呼吸と心臓の鼓動だけが耳についた。身体は疲れているのに、瞼は開きっぱなしで目眩しかしない。</p>
+
+        <p>「これ以上眠れない……」</p>
+
+        <p>彼女は自室へ移り、鍵盤に手を伸ばした。「おとのたね」では生徒たちと過ごし、週末にはカフェやイベントで歌い続ける。だが今夜だけは違う音楽が必要だった。ピアノの黒白が月明かりで浮かび上がる。</p>
+
+        <p>「大丈夫……」</p>
+
+        <p>指先に力を持たせると、低く切ないメロディーが始まった。「君を好きだ」と告げられた瞬間から心の中に広がる感情はまだ解けずにいて、彼の真剣な眼差しが頭の中で揺れ動き続けている。航太さん……そう呼べばその名前も暖かさと悲しさに満ち溢れる。</p>
+
+        <p>「好きって……」</p>
+
+        <p>一音ずつ奏でていくゆみこは時折息を吐き、額から汗が落ちるのを感じた。月光のように薄く透明なメロディーが部屋中に広がり、彼女の感情と同じように冷たく静かに空気を揺らす。</p>
+
+        <p>「歌でお互いを救う……」</p>
+
+        <p>自身もまた誰か助けたい一心で歌っているのに、自分自身の心は手探り。人の気持ちを受け取るピアノ教師としての役目と、航太さんへの思いが混ざって心地悪さに変わった。</p>
+
+        <p>「好きなのか？　それとも……」</p>
+
+        <p>彼女の額がゆっくりと下へと動き、鍵盤上に載せられた。冷たい触感は頭を明確にする代わりに、感情だけ曖昧なまま広がる。</p>
+
+        <p>ピアノの音色の中に、波打ち際から運ばれてくる潮騒も混ざり始めているのかと思えば、また遠くで犬の鳴き声が聞こえた。その都度彼女の胸は揺れたけれど、答えが出ることなく夜空に消えていく。</p>
+
+        <p>「……」</p>
+
+        <p>ゆみこの指先はまだピアノを離れていないままだった。</p>
+        <p>月明かりの中で静かに息づく鍵盤の上には、額から伝い落ちる微かな汗が残っていた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-17">
+      <div class="chapter-header">
+        <span class="chapter-number">第17章</span>
+        <h2 class="chapter-title">美羽のピアノ</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>夕暮れ時の音楽教室「おとのたね」は、外から覗いた通りの灯りと合わせて温かさを感じさせる。窓ガラスに映るゆみこの顔も薄暗い室内で柔らかな光を纏っている。ピアノからのメロディーが部屋中に響き渡り、その音色は静寂の中に優しく溶け込んでいく。</p>
+
+        <p>今日のレッスンではいつもと違う空気が流れているように思えた。美羽という生徒の子供らしからぬ沈黙がありありとした表情から、何か新しいものが芽生えつつあることを予感していた。その期待に胸が高鳴りながらも、ゆみこは静かにピアノを弾き続けた。</p>
+
+        <p>「今日は、自分の好きな曲弾きます」と美羽が一言告げると、教室全体の空気がぴたりと止まったように感じられた。「いいよ！何弾きたい？」とゆみこも返事をする。その瞬間、室内にはピアノ音だけが漂っている。</p>
+
+        <p>千鶴は外からドア越しに子供たちの声を聞きながら、心地良い風と共に遠ざかる過去を懐かしむように感じていた。彼女の瞳からは涙が一滴滑り落ちた。</p>
+
+        <p>美羽はゆみこが先週のカフェライブで歌った曲を弾くことに決めたようだ。「聞きましたから」と子供らしく小さな声に力強さを感じさせる。その言葉と同時に、千鶴もまた教室の中へと視線を向けた。</p>
+
+        <p>美羽はまだ下手ではあったが、感情の籠もった音色を奏で始めた。それはゆみこ自身が歌う時の情感とも似ており、彼女の曲から受け取られた何か大切なものを、子供なりに表現しようとしていたようだった。「大丈夫だよ」と優しい声と共にピアノを弾く手元を見つめる。</p>
+
+        <p>千鶴は教室のドアに寄りかかり、静かに耳を傾けた。その曲が彼女の中で何か大切なものを呼び覚ましたように感じていた。ただ一人で立ち去った過去と現在を行き来しながらも、この瞬間だけは時間が止まったようだった。</p>
+
+        <p>美羽の演奏が終わり、教室には再びピアノ音以外何も聞こえない静けさが訪れた。「すてきですね」とゆみこは子供に声をかける。その言葉が千鶴にも届いたように感じられた。彼女もまた涙を堪えながら微笑んだ。</p>
+
+        <p>外からの風で、花屋さんの香りが通りかかり、教室の窓ガラスを撫ぜていく。美羽は再び静かな笑顔を取り戻し、ピアノに向かい合う。その背中を見つめつつも、千鶴は少し遠ざかって立った。</p>
+
+        <p>ゆみこと千鶴がお互い見ず知らずのまま進む時間の中で、一つだけ大切なものが繋げられていたようだった。それ以上は何も言わなかったが、それが必要な瞬間でもあったように思えた。</p>
+        <p>教室には再び静寂が戻り、その中で新たな何かが始まったことを感じさせた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-18">
+      <div class="chapter-header">
+        <span class="chapter-number">第18章</span>
+        <h2 class="chapter-title">千鶴、弾く</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>月の光が静かな音楽教室「おとのたね」に差し込んでくる。昼間とは異なる、薄い青と白を基調とした色彩で壁やピアノがかすかに浮き上がり、遠くから聞こえる波打ち際の穏やかな潮騒とともに夜が流れていく。外は静寂そのものだが、教室にはふわりとした音響がある。</p>
+
+        <p>篠原ゆみ子と白石千鶴、二人は狭いスペースに並んで座る。ピアノに向かってゆとりを持って体を向けるのは久しぶりのようだ。月明かりが柔らかな影を作り出す中で、千鶴の手が少し震えていた。</p>
+
+        <p>「一緒に弾きませんか」という言葉は静寂の中でしっかりと聞こえた。千鶴は目を見開くようにしてゆみ子を見る。彼女の表情には複雑な感情が紡ぎ込まれている。「何年ぶりでしょう、こんなことをされたのは」その声は少し掠れていた。</p>
+
+        <p>教室の空気が微妙に変化する。月明かりを浴びた鍵盤の白さとピアノ線の黒さがより際立つようだ。微かな音響の中で、二人の呼吸音が聞こえてくる。千鶴は再びゆみ子を見詰めると一瞬動きを止めた。</p>
+
+        <p>「大丈夫です」と言って、ゆみ子はそっと手を取り始める。「こうしましょう」彼女はその言葉と共に千鶻の指先をゆっくりとガイドして鍵盤に置く。彼女の温かい掌が繊細な力で触れた瞬間、千鶴の表情から緊張感が緩んだ。</p>
+
+        <p>静寂の中で僅かな音が響き渡る。一音だけ。その声音はピアノ線を通り抜けて教室全体を揺らし、彼女たち二人の心臓に届いた。「弾けた……」千鶴はそう呟くと崩れ落ちるようにして泣き始めた。</p>
+
+        <p>月明かりが千鶻の肩から静かに流れ落ちる。鍵盤越しに反射する白い光の中で、彼女の顔には安堵と痛みが混ざり合っている。「大丈夫です」ともう一度ゆみ子は繰り返すが、それはただそっと寄り添うだけだ。</p>
+
+        <p>ピアノの音色を引き出すことが千鶴にとってどれほど大きな一歩だったのか。彼女自身もまだ分かっていないように見えた。だがそれでも、この静寂の中でのわずかな変化は誰にも隠せない。</p>
+
+        <p>月光が微風と共に窓から教室へと流れ込み、波打ち際の音と共に新たな夜が始まる。</p>
+        <p>その光の中で、二人はただ並んで座り続けた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-19">
+      <div class="chapter-header">
+        <span class="chapter-number">第19章</span>
+        <h2 class="chapter-title">翔太のドラム</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>春の陽が音楽教室「おとのたね」に差し込む。窓枠から漏れる光が、淡い黄と青のグラデーションを作り出す。室内にはピアノ以外にも新たな響きがある。それは木製ドラム、カホンからの低く重厚な打音だった。</p>
+
+        <p>「ゆみこ先生、これで楽しくなりますよ」と海野航太は笑顔を見せて言った。「翔太君も大喜びです」</p>
+
+        <p>小学生の男児、篠原翔太が教室に現れた。彼は小さなカホンを手にして、目には見えない音を探しているようだ。</p>
+
+        <p>「先生、これ何ですか？」翔太は興奮して尋ねた。</p>
+        <p>「これはドラムの一種よ」とゆみこ。「名前はカホン」</p>
+
+        <p>カホンを受け取った翔太がそれを叩いた。低く深遠な打音が教室に響き渡る。それはまるで春日の中、川面を震わせる波紋のように広がっていく。</p>
+
+        <p>「すごいですね！もっと打ちたいです」と翔太は目を見開いて言った。</p>
+        <p>「いいよ」とゆみこ。「一緒に弾こう」</p>
+
+        <p>ピアノの鍵盤を開く音と同時に、カホンの鼓動が始まった。曲は自由に選べるというゆみこの言葉を受けて、翔太が思い描いたリズムでカホンを叩き始めた。</p>
+
+        <p>「ドンドコーン」。「ペタッ」「パット」</p>
+
+        <p>彼の手元からは確かな音と不規則な動きが生まれていた。鼓膜に直接触れるような低音は教室全体を包み込む。それは不安定ながらも、どこか躍動感があった。</p>
+
+        <p>その雑多だが力強いリズムに乗せ、ゆみこがピアノの鍵盤を弾き始める。「ドミソラ〜」彼女の指先から奏でられるメロディーは、翔太のドラムと絶妙な調和を生んだ。</p>
+
+        <p>「そうですね！もっと大きな音を出しましょう」と翔太は笑顔を見せた。その頬がほんのり赤らんでいるのが見えた。「ドンコーン〜」</p>
+
+        <p>教室全体に広がる鼓動の中に、ある種の安心感があった。</p>
+        <p>ゆみこもまた口元を緩ませ、「いいわね」とつぶやいた。</p>
+
+        <p>「翔太君の笑顔が見えるよ。初めて見たな」</p>
+        <p>「そうだね」と航太は言った。「でもこれからもっと見るよね」</p>
+
+        <p>カホンに集中しながら、翔太はじっと微笑んでいた。</p>
+        <p>その笑みはどこまでも素直で強烈だった。それは春日のような光を放っていた。</p>
+
+        <p>教室全体が静寂の中に包まれたかと思うと、「ドンドコーン」という打音と共に、再びエネルギーが始まった。</p>
+
+        <p>「すごいね、二人とも」航太の言葉にゆみこも頷く。「本当にいいコンビだ」</p>
+
+        <p>カホンから聞こえてくる鼓動は教室全体を巻き込む。それはただ単なる音楽ではなく、翔太が持つ無限の可能性そのものであるかのように思えた。</p>
+
+        <p>「もっと練習しよう」とゆみ子。</p>
+        <p>「そうだね！」と翔太。「またやりたい！」</p>
+
+        <p>窓から差し込む春日はますます暖かい光を放っていた。教室全体に広がる鼓動と共に、新たな一日が始まったようだった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-20">
+      <div class="chapter-header">
+        <span class="chapter-number">第20章</span>
+        <h2 class="chapter-title">海辺のライブ</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>春の暖かな日差しと海風が混ざり合う午後、鎌倉駅から少し東へ行った小さな広場に、ゆみこの屋外ライブが始まった。青空には厚くない雲がかかっており、光はまぶしいほど柔らかい。遠い景色を見つめるように、彼女の表情も穏やかだった。</p>
+
+        <p>海辺の音が聞こえてくる。波打ち際で遊ぶ子供たちの笑顔と声、漁船のエンジン音、時々鳴き交わす海鳥たち──このすべてに歌が溶け込んでいくように感じた。香りは塩味を帯びていて、それは遠くまで届く。</p>
+
+        <p>「はじめましての方もそうでない方も、こんにちは」と彼女は微笑んで声を出す。「今日は、一緒に過ごせる時間をお借りしました」音楽教室の生徒たちやその家族達が集まり、また通りすがりの人々も興味深げに立ち止まる。視線の中でゆみこと対峙した航太──彼女の幼なじみでサーフボード屋さんを営む青年はPA機材を持って駆けつけた。「お疲れさま」と微笑んで、汗ばんだ頬から風が通り抜ける。</p>
+
+        <p>今日の曲目は彼女自身によるオリジナルばかり。ゆみこはキーボードに向かい、軽く深呼吸する。視界を横切る光を浴びるように瞳に色を浮かべながら、最初の一音を出す。「すばらしい日々が始まるんだ」と歌い出した途端、風がその声と共に広場全体へと拡散していく。</p>
+
+        <p>「ねえさん」誰にも気づかれぬように通りかかる年老いた男性から微かな感嘆の声。それが全然意識されなかったことに彼は安心しつつも、少し寂しさを感じる。「いい歌だな」という言葉を飲み込んでしまったその表情に含まれているのは複雑な感情だった。</p>
+
+        <p>集まった人々の中で一人だけ異質な存在がいる──それはゆみこの生徒の母親である白石千鶴。彼女は娘のためにここへ来たわけではない、という顔つきで周囲を見回している。「ピアノを弾く音」と「歌」、「聞こえる」「聞けない」────そうした区別が千鶴には存在する。</p>
+
+        <p>しかし今日のこの場所ではそれら全てが無効化されるように感じられた。彼女は自分の娘のためにここに来たわけではない、と心の中で繰り返すことで、ゆみ子の歌を耳に入れないよう必死になる。「だから」という理由などどこにも存在しない。</p>
+
+        <p>海鳥たちが上空で旋回し、遠くへ去っていく景色を見つめながら、千鶴はただ自分の鼓膜に届く波立ちと歌声だけを聞き続ける。彼女の目から一瞬の間も欠かず流れていく涙。「好き」という言葉を口に出さない。</p>
+
+        <p>全曲が終わると会場全体が静まり返る──拍手が始まるまで、約三十分もの沈黙があった。「ありがとうございます」ただそれだけ言って頭を下げる。彼女はまた微笑んでいたから、千鶴も無意識に視線を合わせていた。その瞬間の光景には確かに風を感じたがそれは「歌」として届けられたものではなく、「声」としても「笑顔」としてもある種の力強さと共に。「ただ、感謝しているだけです」そう言って彼女はまた微笑んでいたから千鶴も無意識に視線を合わせていた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-21">
+      <div class="chapter-header">
+        <span class="chapter-number">第21章</span>
+        <h2 class="chapter-title">はなの耳</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>秋の風が鎌倉の路地裏にそよぎ、古い洋館の角から漂う紅葉の匂い。朝日がまだ低い位置で、薄黄色と青緑色が交じり合う空は遠くまで広がる海を照らしている。篠原家では、窓からの光線が庭に散乱するように差し込んでいた。</p>
+
+        <p>「ゆみちゃん、今日も朝早いね」とはなさんが玄関先で笑顔を見せる。彼女の髪型にはまだ微かな白い雲がかかり、皺の多い目尻からは秋晴れのような温かさが伝わってくる。「おばあさん、今日は一緒に歌いますよ」</p>
+
+        <p>篠原ゆみこは祖母のはなと二人で音楽教室を訪れた。窓ガラス越しに見える道端には朝露に濡れて光る葉っぱたちがある。</p>
+
+        <p>「でもねえ、最近耳が遠くなったの」とはなさんが少し気落ちした表情を見せる。「大丈夫だって、心の中できいてればいいんだよ」</p>
+
+        <p>それは千鶴さんもそう言ってくれた言葉。だがゆみこにはそれが虚偽に聞こえるような気がしてならない。</p>
+
+        <p>教室でピアノを弾き始めると、はなさんの手元がぴたりと止まる。「聴こえてる？」「うん」とはなしゅっと微笑む。しかし彼女の表情からは少しの不安も読み取れる。</p>
+
+        <p>「大丈夫ですって、ゆみちゃんの声だって心で聞けるから」</p>
+
+        <p>「じゃあねえ、もっと近づいて手をつないでください」</p>
+        <p>ゆみこが言い、「へぇ？」と顔を上げたはなさんの目の前に自分の右手を差し出した。ふわっと秋風が吹き抜けていく。</p>
+
+        <p>彼女たちの握手の間には静寂があった。「聴こえるよ、心の中できいてるから」とはなさんがゆみ子を見る目つきが柔らかくなる。</p>
+        <p>「はい、今から歌いますね」</p>
+
+        <p>ピアノを弾く指に力を込めて、ゆみ子は初めて音楽を通じてはなの手の振動を感じる。それは波のように鼓膜ではなく皮膚で揺蕩う音。「心地よく聴こえる」とはなさんが笑顔を見せる。</p>
+
+        <p>「大丈夫ですよ、そう遠くないから」</p>
+
+        <p>教室に流れる空気には、時間と感情が重ね合わさっているかのようだ。秋晴れの日差しが窓際で揺らいでいる。</p>
+        <p>光の中で彼女たち二人は微笑む。「聴こえるよ」と目を閉じて手を握り返す。</p>
+
+        <p>「本当に？」「だって、心を通じてだから」</p>
+        <p>そうして今日もまた歌が始まった。静かな空間に音が流れ出すと同時に、その振動と共に秋の空気へ溶け込むような感覚があった。</p>
+        <p>ゆみ子はただ微笑んで、そして歌い続けることを知っていた。</p>
+
+        <p>「もうすぐ冬になるね」と彼女たちは窓際で向き合う。「そうですねえ、あっという間だわ」</p>
+
+        <p>手を離すとその感触が長く残る。ふとした瞬間に秋の匂いと共に思い出される。</p>
+        <p>教室は静かになり、「また来てくださいね」ゆみこからの言葉に彼女たちは微笑む。</p>
+
+        <p>「もちろん」とはなさんが背後から聞こえてくる。「あなたのがんばりをいつも応援してるよ」</p>
+
+        <p>それは小さな一歩の積み重ね。そして季節と共に変化する心が、誰かと繋がるときにある種の暖かさを与えることを示す。</p>
+
+        <p>秋風がさらなる寒さを迎えつつも、彼女たちの間に芽生えた何かは温かいままだった。</p>
+        <p>空には雲が浮遊し、波打つ水面のように揺れる光の中で二人の笑顔が見える。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-22">
+      <div class="chapter-header">
+        <span class="chapter-number">第22章</span>
+        <h2 class="chapter-title">嵐の夜</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>台風の夜、鎌倉と逗子を結ぶ海辺の国道には強い雨が降り続いていた。狂おしいほど激しく揺れる木々から落ちる葉っぱは黒い大地に混じって嵐の進行方向を示していた。音楽教室「おとのたね」のあるビルの中庭では、窓ガラスが悲鳴を上げるように割れた瞬間、雨粒が中まで飛び込んで来た。</p>
+
+        <p>篠原ゆみ子はその光景を見て驚きながらも慌てず騒がないように心の中で平静を取り戻した。すぐにピアノレッスンの教室に避難していた生徒たちを確認し、次いで航太と合流するため外に出た。「うみのくん！」という呼び声は風に乗って少し遠ざかってしまったが、それでも彼女の言葉通り近づいてきた。</p>
+
+        <p>「窓ガラスが割れてるよ。大丈夫？」</p>
+
+        <p>雨粒を浴びながら立ち上がった航太は顔に張り付く髪の毛を払い除けた。「まだ停電になってないから急いで応急処置しなきゃ」二人でビニールシートとテープを持って外に出ると、風が吹き荒れる中、窓ガラスの割れた隙間へシートを通す。しかし、風圧に押し出されそうな勢いを抑え込みながら作業するのは至難の技だった。</p>
+
+        <p>「大丈夫？」</p>
+
+        <p>「もう一息」と航太は答えた。「雨と風が一緒になってくるけどね」二人とも全身ずぶ濡れになりながらも諦めずに応急処置に取り組み、ようやく穴を塞ぐことができた。その瞬間、停電が起こり室内の明かりが消えてしまった。</p>
+
+        <p>「暗い……」</p>
+
+        <p>ゆみ子は懐中電灯を取り出し航太へ手渡した。「大丈夫だよ」それでも不安げな彼女に航太が言った。「歌ってくれよ」雨粒を浴びながら歩き続ける二人。嵐の音と光だけが視界と聴覚を支配する。</p>
+
+        <p>「何？」</p>
+
+        <p>「さっきも言っただろ、歌ってほしいって」</p>
+
+        <p>懐中電灯の明かりで浮かぶ航太の顔には強制されないための優しさがあった。「……分かった」ゆみ子は深呼吸して唄い出す。彼女の声が夜空を切り裂き始める。</p>
+
+        <p>嵐の音と共鳴するように、その歌詞に風も雨粒すらも静まったかのような不思議な瞬間がある。しかし航太だけではなく他の誰にも気づかれることはなかった。「やっぱ好きだわ」そう言って彼は言った。</p>
+
+        <p>「何？」</p>
+
+        <p>「何も……ただ今夜のことだからって」</p>
+
+        <p>嵐の音とゆみ子の声が溶け合い一つになったようにも感じられた。その光景の中で、二人ともそれぞれ自分の心に触れていた。だが航太の一言だけは風に乗せられて彼女の耳に届いてしまったようだった。</p>
+
+        <p>「……あの人には聞こえない」しかし、それはきっと嵐の音が大きすぎるせいだと思わせるためだけの言い訳でもあった。</p>
+        <p>ゆみ子の歌はまだ続いていた。遠くで轟き続ける台風の咆哮と混ざり合って響いていく。</p>
+
+        <p>雨粒に濡れた道路の匂い、夜空を横切る雷光、そして二人だけが聴こえる音楽教室での静寂の中で、嵐の一部になっていた。その終わりは見えないままであった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-23">
+      <div class="chapter-header">
+        <span class="chapter-number">第23章</span>
+        <h2 class="chapter-title">手紙の束</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>雨粒が薄暗い部屋の床に音もなく落ちていく。窓からは遠くで鳴り止まない雷と風の唸る声が聞こえる。古い建物独特の湿った匂いが空気中に漂っている。篠原ゆみ子は、台風の夜を経て一週間後の今日もまだ片付けに追われていた。</p>
+
+        <p>その日、彼女は引っ越し先で最後の大仕事と決め込んだ部屋の整理をしている最中だった。「おとのたね」から新しい駅前のビルへ移転するためだ。ここ数ヶ月間、ピアノ教室「おとのたね」は徐々に拡大し、狭隘な旧居を卒業することになった。</p>
+
+        <p>ゆみ子は懐かしそうな表情で散らばった荷物の山を見回した。「さてと」と小さく呟きながら、カーテンを開け放つ。一瞬だけ差し込んだ強い光が部屋全体に青白い色を塗り広げた。</p>
+
+        <p>彼女は箪笥の引き出しを一つ開ける。そこには手紙やメッセージカード、メモなどが詰まっていた。台風前の雨の中、「おとのたね」から避難した生徒たちからのものだ。「あなたの歌のおかげで」「あの日泣けて良かった」といった言葉が並ぶ。</p>
+
+        <p>ゆみ子はその束を抱きしめると、微笑んだ後、急に目頭が熱くなる。思わず一人の部屋の中で笑いながら涙を流す彼女を見て取る者はいない。雨粒が再び窓ガラスを叩く音と、遠くから聞こえる雷鳴。</p>
+
+        <p>一つ一つ丁寧に手紙を開き読み返す。「母に電話しました」「明日は頑張れます」といった短い言葉たち。それぞれが一見些細なもののように思えても、ゆみ子の心には重たい感動を運んでくる。自分一人で歌っていたわけではないんだと初めて気づいた。</p>
+
+        <p>彼女の指先は静かに手紙を撫でる。「みんなにもう一度会いに行かなきゃ」と思いながらも、まだ自分の胸の中にその声が響いていることに気付く。</p>
+
+
+        <p>雨音の合間に聞こえる時計の滴り落ちるような秒針の音。ゆみ子は自分が大切にしてきた「歌」について考えを巡らせる。「本当の気持ちに気づける」と彼女たちは言った。</p>
+
+        <p>束ねてあった手紙から一枚取り出すと、その言葉が目に浮かぶ。</p>
+
+
+        <p>「今日もまた一歩進めたよ」</p>
+
+        <p>そう言って彼女の指先は再び、次の封筒へと向かった。その光景を見つめながら、もう一つの思い出が胸に広がる。嵐の中で懐中電灯を片手に歌い続けたあの日。</p>
+
+
+        <p>雨粒が窓ガラスからゆっくり落ちていく。</p>
+        <p>青白く照らされた部屋は静寂だった。</p>
+
+        <p>ゆみ子は再び笑顔になった。自分も誰かの「明日」の一歩になりたいと願う気持ちを、彼女は心の中でそうつぶやいたのである。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-24">
+      <div class="chapter-header">
+        <span class="chapter-number">第24章</span>
+        <h2 class="chapter-title">翔太の帰還</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>青い空が雲の切れ目から、教室の窓枠に差し込む。雨上がりの爽やかさが肌を撫でる。カホンとピアノの調律音が混ざり合う中、篠原ゆみ子は生徒たちを迎え入れていた。</p>
+
+        <p>「おはようございます」と翔太が扉を開ける。</p>
+        <p>彼の声に応えるように、雨粒から乾いた砂埃まで聞こえてくる。窓辺で咲き誇るパンジーも新鮮な空気に反応するかのように元気だ。「朝日が顔を出した」と翔太はぼそっと言った。</p>
+
+        <p>「おっ」とゆみ子。</p>
+        <p>彼女は生徒たちに笑いかけ、教室にはいつものように弾む音色が響き始める。その中で特に目立つのはカホンのリズムだ。「今日、学校行った」翔太が静かだが力強い声で言った。</p>
+
+        <p>「そっか」とゆみ子。</p>
+        <p>彼女は生徒たちに向けて笑顔を向けるが、それだけだった。大げさに喜ぶことはしない。それが翔太にとって最高の励ましとなることを知っているからだ。「先生いつも元気そうですね」</p>
+
+        <p>カホンを叩きながら翔太が言う。</p>
+
+        <p>「でも本当は？」「本当は何も変わらないんだよ」と彼女は微笑む。</p>
+        <p>生徒たちはそれぞれの楽器に向かい、音符に自分の感情を繋いでいく。その中で特に目立つのは誰かと言えば、やっぱり翔太だ。「先生の歌は別にうまくない。でも聴きたくなる」</p>
+
+        <p>「それ褒めてる？」</p>
+        <p>ゆみ子が尋ねると、「知らね」と彼は笑って答える。</p>
+
+        <p>窓ガラスを通り抜けてくる風が、教室の中に穏やかな音色を持って入ってくる。「先生いつも頑張ってるよね」翔太の言葉に心地よく溶け込むように。その光景の中で、雨上がり特有の清新な空気が二人の間に流れる。</p>
+
+        <p>「そうね」とゆみ子。</p>
+        <p>笑顔を浮かべながら彼女は小さくうなずき、「でもさ、みんながここへ来て楽しくなるってことが一番嬉しいんだよ」</p>
+        <p>翔太はまたカホンを叩いた。「先生といると元気が出る」</p>
+
+        <p>その光景の中には、雨上がり特有の清新な空気があった。生徒たちの笑顔や声があたかも新たな音符のように教室に流れ込んでくる。</p>
+
+        <p>「大丈夫だよ」とゆみ子は優しく微笑んだ。</p>
+        <p>翔太がカホンを叩きながら、「明日もまた」彼女の前で頷いた。「先生といると元気が出る」</p>
+
+        <p>窓の外、遠くの海からそよ風が吹いてきた。その中には春らしい爽やかさがあった。</p>
+
+        <p>「そうだね」とゆみ子は小さくうなずきながら、「それなら、これからも君と一緒に歌っていこうね」</p>
+        <p>翔太の目の色が変わる。「もちろん」彼女と視線を合わせる。</p>
+        <p>その瞬間、教室に流れる音楽に新たな調和が生まれた。</p>
+
+        <p>窓ガラスに映る二人は、今日という日の中で最も暖かく美しい光り輝いていた。それ以上は言葉にする必要などなかったからだ。</p>
+
+        <p>雨上がりの清新な空気がそのまま室内を包み込む中で、「また明日ね」と翔太とゆみ子が笑顔であいさつした。</p>
+        <p>その瞬間、音楽教室「おとのたね」の中には特別な何かがあった。それは言葉では言い表せないものだった。</p>
+
+        <p>窓から差し込む青く爽やかな光が、二人の姿を優しく照らす。何も言う必要がないように思えた。まさに今日という日だけではなく、これからもずっと続いていくような心地よい余韻が教室いっぱいに広がっていた。</p>
+        <p>その余韻の中で、「また明日ね」と翔太とゆみ子は笑顔であいさつを交わした。</p>
+
+        <p>（以下省略）</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-25">
+      <div class="chapter-header">
+        <span class="chapter-number">第25章</span>
+        <h2 class="chapter-title">おとのたね発表会</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>晴れた春の日曜午後、集会所の大開口からは青い空が広がる。ピアノから聞こえる生演奏と混ざり合う風鈴のような爽やかな音色。芝桿木の香りに鼻をつく。窓辺には薄手のカーテンがかかって、春日和の光線が優しく室内を包む。</p>
+
+        <p>観客席はゆったりとした雰囲気で埋め尽くされ、生徒たちと保護者達が揃い踏みしている。「おとのたね」では初となる発表会が始まる。篠原ゆみ子先生の新曲『春風』から。</p>
+
+        <p>「一節目ですね」とゆみこは微笑んだ。</p>
+        <p>静寂の中でのピアノの低音部、それは耳に優しく響く雨粒が水面を叩くような柔らかな感触だ。「今週練習した通りでいいですよ。」美羽と翔太が顔を見合わせる。</p>
+
+        <p>「曲が始まるよ」とゆみ子は二人を見る。</p>
+        <p>窓から差し込む光、その中を細かい塵が舞い踊っているように見える。雨上がりの爽やかさとは別の清らかな雰囲気。ピアノの音色と共に、美羽の指先が弾き始める。「千鶴さん」とゆみ子は彼女を見た。</p>
+
+        <p>千鶴は深呼吸し、娘に視線を送る。</p>
+        <p>「一緒に頑張ろうね」翔太もカホンを手にした。鼓膜から伝わってくるビートが心地よい。「準備OKだよ航ちゃん」とゆみ子の声、それはいつもの落ち着きと共に少し高鳴っている。</p>
+
+        <p>海野航太はPA機材を整え、「音良さそうですね」と笑顔で応えた。</p>
+        <p>集会所は暖かい春風に包まれる。窓からは桜が見えており、その柔らかなピンク色の花びらもまた優しく微笑んでいるように見える。</p>
+
+        <p>「頑張ってね美羽ちゃん」</p>
+        <p>翔太と航太からの言葉を聞き、美羽は何処か照れくさそうに笑い返した。</p>
+        <p>観客席からは静寂が広がり始める。温かな春日ざらしの中、「おとのたね」のメンバーたちそれぞれが一歩踏み出す。</p>
+
+        <p>「よろしくお願いします」とゆみ子は深呼吸して、ピアノを弾いた。</p>
+        <p>曲が始まる。「春風に揺れる桜の花びらのように、君達も心地よく踊るといいわね。」音符は優雅なスワンが湖上を滑るように流れていく。</p>
+
+        <p>「春風よそへ運んで」と美羽と翔太とのハーモニー。</p>
+        <p>客席から観客たちの顔に溢れる表情。「そうだね、大丈夫だよ」と航太も微笑み返す。彼はゆり子を見る。「ゆみちゃん、いつもありがとう」。</p>
+
+        <p>「曲終わりますね」という言葉と共に音楽が一時静止する。</p>
+        <p>空気中を広げた春の香りに包まれる。「素晴らしい演奏でしたね」と観客たちから温かな拍手と歓声が湧き上がり、「あ、はなさん？」ゆみ子の目線を追う。</p>
+
+        <p>「はなさんのことね」千鶴も眺めながら微笑んだ。</p>
+        <p>彼女には視覚障害があり、ピアノに近づくのは苦痛だった。それでも今日ここに。「美羽ちゃんのお母様ですね」と翔太がゆみ子を見上げる。彼女の表情から、暖かさと優しさが滲み出ているのが見える。</p>
+
+        <p>「ありがとうございます」千鶴は深々と頭を下げた。</p>
+        <p>その仕草を見て、「大丈夫ですよ千鶴さん」美羽も微笑んで近づく。「私たちの音楽がお母様に届いて良かったです」と彼女は優しく手を握る。春風は吹き抜けていく。</p>
+
+        <p>「ゆみ子ちゃん達、頑張ったね」「ありがとう翔太君」「また次回よろしく」</p>
+        <p>ゆり子と海野航太の言葉が交差し、「全員でこれからも進んでいこう」という決意と共に。音楽は止まらず、それは誰かの心を揺さぶる特別な力を持っていた。</p>
+
+        <p>観客席からは静寂が広がり始める。</p>
+        <p>曲終わりとともに、春風に包まれた集会所。「また次回ね」ゆみ子と美羽たちとの言葉もまた美しいハーモニーを作り出す。その先には、これから訪れる新たな季節や出会いがあった。</p>
+
+        <p>「春風よそへ運んで」と再び歌い始める。</p>
+        <p>観客席からは笑顔と共に一筋の涙が零れ落ちる。「ねえはなさん」ゆみ子と視線を交わし、「大丈夫です。音楽があるから」と微笑む。その先には、暖かな春風が吹き抜けていく。</p>
+
+        <p>「そして春風よそへ運んで」</p>
+        <p>新たな一歩が始まる空気が漂う。「これからも頑張りましょうね」「そうだね、一緒に進み続けよう」という言葉と共に。</p>
+        <p>光の束が一つまた一つと集会所を照らし、「おとのたね」は再び明日への扉を開く。その先には春風のように優しく心地よい新しい季節があった。</p>
+
+        <p>「終わりへ続く春風よ」「そうですね、ずっと続いていきましょう」という言葉と共に。</p>
+        <p>観客席から静寂が広がり始める。「これからも一緒にね」ゆみ子と美羽たちの視線を交わし、「そうだね。心地よく進んでいこう」と微笑む。</p>
+
+        <p>春風は吹き抜けていく。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-26">
+      <div class="chapter-header">
+        <span class="chapter-number">第26章</span>
+        <h2 class="chapter-title">はなの歌</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>午後の暖かな日差しが鎌倉の街並みに柔らかく溶け込んでいた。海からの風が、花屋のアーモンドツリーとカフェ通りのオリーブ樹齢木々を通じて通り抜けるたびに、やわらかい春の匂いを運んできた。歩道橋から聞こえる遠足に行かせる子供たちの声は楽しげだが、ゆみこの心には一抹の寂しさが残っている。</p>
+
+        <p>「発表会も無事終わりましたね」と海野航太さんが、音楽教室『おとのたね』の隣にあるサーフショップから笑顔で言った。「ゆみちゃんったら、生徒さんたちを引っ張っていくね」</p>
+
+        <p>その言葉に、ゆみこは小さく頷いた。発表会では一人ひとりが自分の力を信じて舞台上に立つ姿を見て感動した。しかし同時に、自分がまだ手探りの状態で歌い続けることを考えると胸が苦しくなる。</p>
+
+        <p>「そうね」と言いながら、ゆみçoは足元を見た。「あ」</p>
+        <p>篠原はなさんが静かに歩道橋を渡って来るのに気づいた。</p>
+        <p>祖母は白髪を綺麗にはためかせ、花柄の割烹着で揃えた足取りが、春風に乗せてゆったりと進んでいく。</p>
+
+        <p>「おばあちゃん」と、ゆみこは何度も呼びかけた。「何か用ですか？」</p>
+
+        <p>篠原さんは静かな笑顔を浮かべて、「そうね。実は今日、一つお願いがあるの」</p>
+        <p>そして彼女は、手に持っていた小さな紙袋を見せて言った。</p>
+        <p>「発表会でみんなが歌った曲と同じように、私にも一曲だけ歌いたい」</p>
+
+        <p>ゆみこは驚きと戸惑いを込めて尋ねた。「あなたも？でも、おばあちゃんにはまだ……」</p>
+
+        <p>篠原さんは静かに頷く。</p>
+        <p>「そうだわ。長い間、私は誰のために歌っていたのかも忘れていた。いつしかただ音楽から逃げていただけだったかもしれない」</p>
+        <p>彼女の目は遠くを見つめている。</p>
+
+        <p>「でもね」と篠原さんは続けた。「私が若い頃によく聴いていた曲があるの。その一つを、ここで披露させてもらいたい」</p>
+
+        <p>ゆみこは何も言えずにただうなずいただけだった。</p>
+        <p>「伴奏するから大丈夫よ」</p>
+        <p>彼女は静かに言った。</p>
+
+        <p>篠原さんは紙袋を開けて中身を取り出した。「これはね」と、薄汚れた革のメザクラケースを手渡した。小さな黒い楽譜が詰まったページの中からは古びた五線が見える。</p>
+        <p>「私の青春時代を音にするんだわ」</p>
+
+        <p>ゆみこはその曲を見つめながら、「それは……」と言葉に詰まる。</p>
+
+        <p>篠原さんは静かだが強い視線で彼女を見て言った。「おばあちゃんにも未完があるの、あなたには気づいていないけど。だから今日は、自分のために歌うんだよ」</p>
+
+        <p>「伴奏するね」とゆみこは涙目になりながら答えた。</p>
+        <p>それだけを告げると、篠原さんは笑顔で歩道橋から姿を消した。</p>
+
+        <p>その背中を見送りながら、「何だか……何かが始まるみたい」</p>
+        <p>海野さんと二人、静かな春風の中でそう呟いた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-27">
+      <div class="chapter-header">
+        <span class="chapter-number">第27章</span>
+        <h2 class="chapter-title">練習の日々</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>春の陽射しは柔らかく、庭木に差し込む光が黄金色に輝いていた。篠原家の小さな家路地は静かな佇まいを見せていた。海からの風に混じって、近所で咲き誇る桜の花びらの香りが漂ってくる。</p>
+
+        <p>「ゆみこさん、こんにちは」</p>
+
+        <p>玄関先ではなさんが笑顔を浮かべて立っていた。春らしい薄いピンク色の割烹着を纏っているのは初めてだった。その表情は穏やかで、いつもの皺にも柔らかな光が宿るようだ。</p>
+
+        <p>「おばあちゃんもこんにちは」</p>
+
+        <p>ゆみこは微笑んだ。「今日はどうぞ」と言いながら家の中へと招き入れた。茶色い木のテーブルには既に楽譜が広げられていた。</p>
+
+        <p>「練習を始めましょうかね」</p>
+        <p>静かな声で言って、はなさんが椅子から立ち上がる。</p>
+        <p>ゆみこも席につく。「大丈夫ですか？喉壊してない？」と心配そうにする。</p>
+        <p>「うん。それほどじゃないわ」</p>
+
+        <p>はなの言葉に安心感が生まれる。二人はそれぞれピアノと楽譜の前に座った。</p>
+
+        <p>さあ、始めるよ</p>
+
+        <p>静寂を破ってゆみこが奏で始めた音符たちが室内を満たしはじめる。</p>
+        <p>優しく穏やかな旋律が部屋いっぱいに広がり、暖かさを感じさせる。</p>
+
+        <p>「はなさん……」</p>
+        <p>声にならない言葉とともに、じっと息を潜めて聴くゆみこ。心地よい音楽と共に波打つように胸の奥底で何か揺らぎ始める。</p>
+        <p>歌が始まる少し前だった。その瞬間、はなの歌声が部屋中に響き渡る。</p>
+
+        <p>「君と歩いた街角に春風吹き抜けて〜」</p>
+
+        <p>懐かしさを含んだ声色だが、力強い芯があることに気づく。かつての輝きが一瞬だけ戻ったそれは、ゆみこに鳥肌立つほど印象的な美しさだった。</p>
+        <p>「おばあちゃん……」</p>
+        <p>視線だけで問いかけをする。</p>
+
+        <p>「うん、大丈夫だよ」</p>
+
+        <p>はなの目には潤んでいるのに、その声は揺るぎない強さを持っていた。過去の思い出が詰まった歌詞を口ずさんでいく様子を見つめながら、ゆみこの中で何か暖かなものが芽生え始める。</p>
+
+        <p>曲の中盤に差し掛かる頃、窓から外へと視線を向ける。</p>
+        <p>小さな庭では桜の花びらが風に乗って舞い上がっている。その景色は春を感じさせるものだった。「おばあちゃん」</p>
+        <p>「何？」</p>
+
+        <p>顔色を変えずに尋ね返すはなさん。</p>
+
+        <p>「音、綺麗だよ……」</p>
+
+        <p>静かな答えに微苦笑する。</p>
+        <p>また練習を続ける二人の横で、時折桜の花びらが舞い降りて来る。それは春を感じさせる風情を持っていた。</p>
+        <p>この時間だけ二人にとって特別な空間となる。</p>
+
+        <p>翌日も再び同様の時間が訪れる。「ゆみこさん」とはなさんが玄関先に立つと、いつも通り部屋の中へ招き入れられる。</p>
+
+        <p>「今日はまた頑張りましょうね」</p>
+
+        <p>微笑んで言ってから静かに練習を始める。</p>
+        <p>少しずつではあるが、はなの声色もかつての輝きを取り戻しているように思えた。その歌声には懐古的だが前向きな力強さがある。</p>
+
+        <p>「君と歩いた街角に春風吹き抜けて〜」</p>
+        <p>いつもの曲を口ずさんでいく。</p>
+        <p>それに合わせてゆみこはピアノを奏でる。「おばあちゃん」</p>
+
+        <p>一度停止して、深呼吸をする。その間も音楽の波動が二人の中にある。</p>
+
+        <p>「今日は少し元気そうだね」と優しく言うと、「うん」</p>
+        <p>静かに頷いて応えるだけだった。</p>
+        <p>それでもそれは確かな進歩だと感じる。</p>
+
+        <p>練習を続けながら春は深まりつつあった。桜花びらもさらに舞い上がり、青々とした新緑が目に入るようになる。二人の様子も少しずつ変わり始めていた。</p>
+        <p>航太さんが店から来た時、「おばあちゃんの声、ゆみちゃんに似てるな」と言っていた。</p>
+
+        <p>「そうかな？」</p>
+
+        <p>はなの視線を向けながら微笑む。「そうだね」</p>
+        <p>彼女自身もそのことに気づいていたようだ。二人だけが知る秘密のようなものを感じていた。</p>
+        <p>この歌を通じて繋がっている何かがある、と。</p>
+        <p>また春の午後の練習が始まる。</p>
+
+        <p>静寂の中、音楽と共に心地よい波動を共有する時間が訪れる。それはいつしか彼ら自身にとっても特別な時間へと変化しつつあったのである。</p>
+        <p>「おばあちゃん……」</p>
+        <p>ゆみこは視線を通じて問いかけをする。</p>
+
+        <p>「何？」</p>
+
+        <p>静かに問いかえすのはなさん。「音、綺麗だよ」</p>
+        <p>微笑んで返す言葉が響き渡る。それは二人の間に共通の理解と親密さを示していた。</p>
+        <p>練習は続けられていった。春と共に暖かな心地よい時間が流れ続けていたのであった。</p>
+
+        <p>その時間の中に居続けることで、それぞれの内側で何か大切なものが芽生え始めていくようだった。</p>
+        <p>窓から見える桜花びらが舞い上がり、二人を包み込んでゆく中、彼らは歌と音楽を通じて心地よい暖かな時間を過ごし続けたのであった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-28">
+      <div class="chapter-header">
+        <span class="chapter-number">第28章</span>
+        <h2 class="chapter-title">海辺のステージ</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>春の日差しと風が、海辺に広い芝生がある公園を優しく包み込む。桜の花びらが舞っており、その光景はまるで夢のようだ。遠くでは子供たちの笑い声が聞こえ、近所のカフェから軽やかな音楽が流れ出している。</p>
+
+        <p>篠原家の特別ライブが始まったのは午後三時を少し回った頃だった。「おとのたね」から歩いて五分ほど離れたこの海辺広場には既に多くの人々が集まっていた。今日ここでの公演は、ゆみことの祖母で元歌手である篠原はなの復活ライブだ。</p>
+
+        <p>会場全体を見渡すと青い空と白く波打つ水平線が美しく繋がっている。風が肌を撫でるように通り過ぎて行き、春らしい爽やかな香りと共に桜の花びらも舞う。公園中央に設けられたステージはシンプルな木製のもので、その上には一台だけピアノがある。</p>
+
+        <p>「ゆみこさん、準備できてる？」</p>
+        <p>海野航太が舞台裏から声をかけてくる。</p>
+        <p>「もう大丈夫です！ おばあちゃんの分まで緊張してるわ」</p>
+        <p>笑顔を見せつつも少し汗ばんでいる。この晴れやかな春の日は彼女にとって特別な一日なのだ。</p>
+
+        <p>ステージに上がると、客席からは静寂が広がる。その中でゆみこは深呼吸をしてからピアノを始める。</p>
+        <p>「今日は篠原はなのためだけに歌います」という言葉と共に、初めて披露する曲が始まった。彼女の歌声は優しくも力強く響き渡り、春の海辺には新たなる希望が吹いてきたようだ。</p>
+
+        <p>約束通り二曲目からはゆみこと一緒に演奏。</p>
+        <p>「今からおばあちゃんが出番です」と笑顔で声をかけると、はなは舞台袖へと移動する。彼女は少し息を整えた後、「篠原はなの最後の歌」を始めると告げた。</p>
+
+        <p>静寂が会場に広がる中、ゆみことはピアノ演奏を続ける。</p>
+        <p>「大丈夫よおばあちゃん」と声を掛けながら、彼女の心の中では不安と希望が交錯している。篠原はながゆっくり舞台へ向かう姿を見つめつつも、ピアノの鍵盤から力強い旋律を紡いでいく。</p>
+
+        <p>やがてゆみこの歌声と共に「最後の一曲」が始まった。</p>
+        <p>春風に揺れる桜の花びら。その中で篠原はなは歌い始める。声には震えがあったものの、彼女の目には確かな決意と優しさがある。「もう思い残すことはない」という力強い言葉と共に、音楽が客席を包み込む。</p>
+
+        <p>「終わっちゃった…」</p>
+        <p>最後の一拍を迎えてからも、ゆみこはまだピアノの前に座っていたままだ。彼女の隣で静かに息をしている篠原はなを見つめると、「もう思い残すことはない」という言葉が耳に響き続けている。</p>
+
+        <p>「あら、本当に最後の一曲だったわね」</p>
+        <p>やさしく微笑んだ後、「これからも歌い続けるから。それがおばあちゃんの本当の遺産よね？」と目を合わせる。</p>
+        <p>彼女たちを見守るように広場全体は静寂が支配していた。</p>
+
+        <p>そして篠原はなは一曲だけしか歌わなかったのに、客席からの拍手でその空間が揺らぐ。人々全員が立ち上がり、鼓動の一つ一つまで伝わりそうなほど大きな声援があふれ出る。</p>
+        <p>「ありがとうございました」と深々とお辞儀をした篠原はな。「ありがとう」だけという言葉を繰り返し、涙に濡れた目元を見せる。</p>
+
+        <p>「まだダメ！ まだまだ歌ってよ！」</p>
+        <p>ゆみこが泣きながら笑い、「もう思い残すことはない」というのは誤解だと叫ぶ。</p>
+        <p>春の海辺は暖かさと感動で満たされ、桜の花びらと共に新たな一歩が始まる。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-29">
+      <div class="chapter-header">
+        <span class="chapter-number">第29章</span>
+        <h2 class="chapter-title">航太への答え</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>春日暮れの空は、遠くに浮かぶ霞がかすんでいくほど淡いピンク色だった。波打ち際では穏やかな風が吹き始め、砂浜には夕日に照らされた海面からの光が点々と反射していた。</p>
+
+        <p>篠原ゆみこは、先日行われた公園のライブを終えてから、幼馴染である海野航太と一緒に海岸沿いに歩いている。二人とも普段着で、彼女は白いブラウスにロングスカート、彼はアロハシャツとサングラスといういでたちだった。</p>
+
+        <p>「ねえ……航太くん」</p>
+
+        <p>風がやわらかく頬を撫でる中、ゆみこは歩きながら話しかけた。しかし航太の返事はない。静かな海辖に二人だけの足音と波打ち際に触れ合う砂粒の軋む音だけが響いている。</p>
+
+        <p>「あの……」</p>
+
+        <p>再び言葉につまった彼女を横目に見、航太は頭上のサングラスを少し押し上げて微笑んだ。「どうした？　もしかして反省会かい？」「いや……違う。」 綿菓子のような柔らかな夕暮れの光の中で、ゆみこが顔を赤くする。</p>
+
+        <p>「あの時のこと…………」</p>
+
+        <p>言葉だけでなく歌で表現したいと彼女は考えた。音楽教室の隣にあるサーフショップまで歩き続ける代わりに、立ち止まった。「返事していい？」 航太は驚いて背中から息が漏れるような声を上げる。</p>
+
+        <p>静寂が二人を取り囲む。しかし航太はすぐに頷いた。「ああ、もちろんだよ」と言って彼女を見た。その眼差しが柔らかい微笑みの中で温かさを感じさせる。それを見て心に決意したゆみこは深呼吸をし、小さな曲が始まった。</p>
+
+        <p>「波の音のように、そばでいてほしいと願う……</p>
+
+        <p>言葉が不器用だけど、君のことを好きだって言ってる」</p>
+
+        <p>その歌詞は彼女自身が作成したものだ。まるで風に乗って流れる海辺に響くように優しく歌いあげられていた。波打ち際から上がる潮騒の中でも聞こえるほど美しかった。</p>
+
+        <p>航太はその歌声を聞いて、少しだけ驚いた表情を見せた。「プロポーズ？」と冗談めかして言ったが、彼の目には嬉しさと温かい感情が宿っていた。歌い終わるとゆみこも笑顔になった。「告白！」と叫ぶように言葉を返し、二人は一緒に笑った。</p>
+
+        <p>春日暮れに見送られる波打ち際で彼らの声があたり一面響き渡り、それぞれ異なる意味を持つその音色が風に乗って遠くへ運ばれていく。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-30">
+      <div class="chapter-header">
+        <span class="chapter-number">第30章</span>
+        <h2 class="chapter-title">歌は風と一緒</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>春の爽やかな陽射しの中、音楽教室「おとのたね」が静かに開かれている。窓ガラスには淡い桜色の朝焼けが映り込み、道端から漂ってくるのは甘く軽い花びらの香りだ。</p>
+
+        <p>ピアノ室では篠原ゆみこが指を広げて椅子に座る。春風は窓隙間から柔らかく舞い込んでくる。その心地よいさわやかな感触とともに、教室全体がかすかにはためいているようだった。</p>
+
+        <p>「お早いですね」</p>
+
+        <p>玄関の音と共に白石千鶴が入ってきた。娘の美羽と連弾を始めるという彼女は普段より笑顔で、「こんにちは」と声かける。</p>
+
+        <p>一方、隣り合うサーフショップから聞こえてくるのは海沿いに吹き抜ける強い風音。そして「ゆみちゃーん、昼飯！」との呼び掛けが春の一日を告げる。航太はいつものように窓際に立って手招く。</p>
+
+        <p>この日、「おとのたね」には新たな生徒も訪れていた。「翔太」と名乗る高校生は制服姿で教室に入り、ゆったりとしたリズム感を持った彼から漂う青春の香りが部屋中に広がっていた。その存在感に合わせて春風もうなずくようにそよいでいる。</p>
+
+        <p>窓外では電車線沿いを歩く人々もまた、この季節にふさわしい軽やかな足取りで通り過ぎていく。「はな」が歌う、「君の笑顔を見せて」という曲がラジオから流れてくる。八百屋のおじさんの店先でもラジオが聞こえている。</p>
+
+        <p>「次のライブいつ？」と、ゆみこの祖母である篠原はなしょっとした声で尋ねる。「まだ決めてませんけど」答え返す彼女たちのやり取りから春風が吹き抜けていく。それはすべてを連れてくる。</p>
+
+        <p>そしてここへ至り、ゆみこはピアノに向き合う。新曲のメロディーを考え始めるその瞬間、「歌は風と一緒」という言葉が頭の中に浮かび上がった。「届く人に」そう言って彼女は指先を弾き始めている。</p>
+
+        <p>桜色の春空から傾注する光の中で、篠原ゆみこは新曲に思いを重ねていく。その歌詞の中には、この日の風や陽射し、そして人々が行き交う様子全てが溶け込んでいるように思えた。</p>
+
+        <p>新しい音符たちが窓の外へと舞い上がっていく。「まだ聴きたい人がいるから」と彼女は小さな声でつぶやいた。そうして春風と共に紡ぎ出される歌声は、ゆみこ自身を包む新たな一日への始まりとなりつつあった。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>ゆみこのハミング ─ 歌で届ける小さな奇跡</p>
+    <p>Generated locally with Ollama + Stable Diffusion</p>
+  </footer>
+
+
+  <button class="tts-fab" id="ttsFab" onclick="ttsToggle()" title="Read aloud">
+    <span id="ttsFabIcon">&#x1f50a;</span>
+  </button>
+  <div class="tts-bar" id="ttsBar">
+    <button onclick="ttsPause()" id="ttsPauseBtn">&#x23f8;</button>
+    <button onclick="ttsStop()">&#x23f9;</button>
+    <button onclick="ttsPrev()">&#x23ee;</button>
+    <button onclick="ttsNext()">&#x23ed;</button>
+    <span class="tts-info" id="ttsInfo">Ready</span>
+    <span class="tts-speed">
+      <input type="range" id="ttsSpeed" min="0.5" max="2.0" step="0.1"
+             value="1.0" onchange="ttsSetSpeed(this.value)" />
+      <span id="ttsSpeedVal">1.0x</span>
+    </span>
+  </div>
+
+  <button class="mode-toggle" onclick="toggleMode()">🌗 表示切替</button>
+
+  <script>
+    // Reading mode
+    function toggleMode() {
+      document.body.classList.toggle('light');
+      localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark');
+    }
+    if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
+
+    // Scroll progress
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('progress').style.width = pct + '%';
+    });
+
+    // === TTS (Web Speech API) ===
+    const synth = window.speechSynthesis;
+    let ttsChs = [], ttsI = 0, ttsRate = 1.0, ttsOn = false, ttsPd = false;
+
+    document.querySelectorAll('.chapter').forEach((sec, i) => {
+      const b = sec.querySelector('.chapter-body');
+      const t = sec.querySelector('.chapter-title');
+      if (b) ttsChs.push({
+        title: t ? t.textContent : ('Ch.' + (i+1)),
+        text: b.textContent.trim(), el: sec
+      });
+    });
+
+    function ttsToggle() {
+      if (!synth) { alert('Speech not supported'); return; }
+      if (ttsOn) { ttsStop(); return; }
+      const sy = window.scrollY + window.innerHeight / 3;
+      let cl = 0;
+      ttsChs.forEach((c, i) => { if (c.el.offsetTop <= sy) cl = i; });
+      ttsI = cl; ttsOn = true; ttsPd = false;
+      document.getElementById('ttsFab').classList.add('speaking');
+      document.getElementById('ttsFabIcon').innerHTML = '&#x23f9;';
+      document.getElementById('ttsBar').classList.add('active');
+      _ttsRead();
+    }
+
+    function _ttsRead() {
+      if (ttsI >= ttsChs.length) { ttsStop(); return; }
+      synth.cancel();
+      const ch = ttsChs[ttsI];
+      document.getElementById('ttsInfo').textContent = ch.title;
+      ch.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Split by Japanese sentence endings for reliable playback
+      const sents = ch.text.match(/[^。！？
+]+[。！？]?/g) || [ch.text];
+      let si = 0;
+
+      function next() {
+        if (!ttsOn) return;
+        if (si >= sents.length) {
+          ttsI++;
+          if (ttsI < ttsChs.length) setTimeout(_ttsRead, 800);
+          else ttsStop();
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(sents[si].trim());
+        u.lang = 'ja-JP'; u.rate = ttsRate;
+        const vs = synth.getVoices();
+        const jv = vs.find(v => v.lang && v.lang.startsWith('ja'));
+        if (jv) u.voice = jv;
+        u.onend = () => { si++; next(); };
+        u.onerror = () => { si++; next(); };
+        synth.speak(u);
+      }
+      next();
+    }
+
+    function ttsPause() {
+      if (!ttsOn) return;
+      if (ttsPd) {
+        synth.resume(); ttsPd = false;
+        document.getElementById('ttsPauseBtn').innerHTML = '&#x23f8;';
+      } else {
+        synth.pause(); ttsPd = true;
+        document.getElementById('ttsPauseBtn').innerHTML = '&#x25b6;';
+      }
+    }
+
+    function ttsStop() {
+      synth.cancel(); ttsOn = false; ttsPd = false;
+      document.getElementById('ttsFab').classList.remove('speaking');
+      document.getElementById('ttsFabIcon').innerHTML = '&#x1f50a;';
+      document.getElementById('ttsBar').classList.remove('active');
+      document.getElementById('ttsInfo').textContent = 'Ready';
+      document.getElementById('ttsPauseBtn').innerHTML = '&#x23f8;';
+    }
+
+    function ttsNext() { if (ttsOn && ttsI < ttsChs.length - 1) { ttsI++; _ttsRead(); } }
+    function ttsPrev() { if (ttsOn && ttsI > 0) { ttsI--; _ttsRead(); } }
+    function ttsSetSpeed(v) {
+      ttsRate = parseFloat(v);
+      document.getElementById('ttsSpeedVal').textContent = v + 'x';
+    }
+    if (synth) synth.onvoiceschanged = () => synth.getVoices();
+
+  </script>
+</body>
+</html>
